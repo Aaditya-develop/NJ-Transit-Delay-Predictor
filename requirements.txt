@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+psycopg2-binary>=2.9
+SQLAlchemy>=2.0
+rapidfuzz>=3.0
+holidays>=0.50
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
+requests>=2.31
+lxml>=5.0

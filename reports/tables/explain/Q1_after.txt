@@ -1,0 +1,119 @@
+Aggregate  (cost=2877.65..2877.66 rows=1 width=72) (actual time=0.985..0.990 rows=1 loops=1)
+  Buffers: shared hit=357
+  ->  Append  (cost=0.42..2863.12 rows=1452 width=7) (actual time=0.159..0.802 rows=1316 loops=1)
+        Buffers: shared hit=357
+        ->  Index Scan using stops_2018_03_to_station_id_scheduled_local_idx on stops_2018_03 stops_1  (cost=0.42..8.44 rows=1 width=7) (actual time=0.008..0.008 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_04_to_station_id_scheduled_local_idx on stops_2018_04 stops_2  (cost=0.42..8.44 rows=1 width=7) (actual time=0.005..0.005 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_05_to_station_id_scheduled_local_idx on stops_2018_05 stops_3  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_06_to_station_id_scheduled_local_idx on stops_2018_06 stops_4  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_07_to_station_id_scheduled_local_idx on stops_2018_07 stops_5  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_08_to_station_id_scheduled_local_idx on stops_2018_08 stops_6  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_09_to_station_id_scheduled_local_idx on stops_2018_09 stops_7  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_10_to_station_id_scheduled_local_idx on stops_2018_10 stops_8  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_11_to_station_id_scheduled_local_idx on stops_2018_11 stops_9  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2018_12_to_station_id_scheduled_local_idx on stops_2018_12 stops_10  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_01_to_station_id_scheduled_local_idx on stops_2019_01 stops_11  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_02_to_station_id_scheduled_local_idx on stops_2019_02 stops_12  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_03_to_station_id_scheduled_local_idx on stops_2019_03 stops_13  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_04_to_station_id_scheduled_local_idx on stops_2019_04 stops_14  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_05_to_station_id_scheduled_local_idx on stops_2019_05 stops_15  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Bitmap Heap Scan on stops_2019_06 stops_16  (cost=42.94..2636.29 rows=1426 width=7) (actual time=0.112..0.577 rows=1316 loops=1)
+              Recheck Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Rows Removed by Filter: 36
+              Heap Blocks: exact=271
+              Buffers: shared hit=279
+              ->  Bitmap Index Scan on stops_2019_06_to_station_id_scheduled_local_idx  (cost=0.00..42.58 rows=1453 width=0) (actual time=0.080..0.080 rows=1352 loops=1)
+                    Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+                    Buffers: shared hit=8
+        ->  Index Scan using stops_2019_07_to_station_id_scheduled_local_idx on stops_2019_07 stops_17  (cost=0.42..8.44 rows=1 width=7) (actual time=0.008..0.008 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_08_to_station_id_scheduled_local_idx on stops_2019_08 stops_18  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_09_to_station_id_scheduled_local_idx on stops_2019_09 stops_19  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_10_to_station_id_scheduled_local_idx on stops_2019_10 stops_20  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_11_to_station_id_scheduled_local_idx on stops_2019_11 stops_21  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2019_12_to_station_id_scheduled_local_idx on stops_2019_12 stops_22  (cost=0.42..8.44 rows=1 width=7) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2020_01_to_station_id_scheduled_local_idx on stops_2020_01 stops_23  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2020_02_to_station_id_scheduled_local_idx on stops_2020_02 stops_24  (cost=0.42..8.44 rows=1 width=7) (actual time=0.003..0.003 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2020_03_to_station_id_scheduled_local_idx on stops_2020_03 stops_25  (cost=0.42..8.44 rows=1 width=6) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2020_04_to_station_id_scheduled_local_idx on stops_2020_04 stops_26  (cost=0.42..8.44 rows=1 width=6) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+        ->  Index Scan using stops_2020_05_to_station_id_scheduled_local_idx on stops_2020_05 stops_27  (cost=0.42..8.44 rows=1 width=6) (actual time=0.002..0.002 rows=0 loops=1)
+              Index Cond: ((to_station_id = 107) AND (scheduled_local >= '2019-06-03 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-06-10 00:00:00'::timestamp without time zone))
+              Filter: (status <> 'cancelled'::text)
+              Buffers: shared hit=3
+Planning Time: 1.456 ms
+Execution Time: 1.062 ms
