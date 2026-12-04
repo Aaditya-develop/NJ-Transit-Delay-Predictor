@@ -1,0 +1,5 @@
+venue_name,station_name,role,walk_km,why
+Madison Square Garden,New York Penn Station,primary,0.0,MSG sits directly on top of Penn Station
+Prudential Center,Newark Penn Station,primary,0.6,closest NJ Transit rail station to the arena
+MetLife Stadium,Secaucus Lower Lvl,transfer,,game day Meadowlands Rail trains leave from the lower level
+MetLife Stadium,Secaucus Upper Lvl,transfer,,riders from New York Penn and the NEC change here
