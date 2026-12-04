@@ -1,0 +1,34 @@
+GroupAggregate  (cost=8828.90..8828.93 rows=1 width=44) (actual time=22.907..27.970 rows=31 loops=1)
+  Group Key: t.service_date
+  Buffers: shared hit=13507
+  InitPlan 1 (returns $0)
+    ->  Index Scan using lines_line_name_key on lines  (cost=0.15..8.17 rows=1 width=2) (actual time=0.007..0.008 rows=1 loops=1)
+          Index Cond: (line_name = 'Northeast Corridor'::text)
+          Buffers: shared hit=2
+  ->  Sort  (cost=8820.73..8820.74 rows=1 width=5) (actual time=22.788..24.612 rows=35922 loops=1)
+        Sort Key: t.service_date
+        Sort Method: quicksort  Memory: 2659kB
+        Buffers: shared hit=13507
+        ->  Gather  (cost=1025.74..8820.72 rows=1 width=5) (actual time=0.454..18.683 rows=35922 loops=1)
+              Workers Planned: 1
+              Params Evaluated: $0
+              Workers Launched: 1
+              Buffers: shared hit=13507
+              ->  Nested Loop  (cost=25.74..7820.62 rows=1 width=5) (actual time=0.067..9.867 rows=17961 loops=2)
+                    Buffers: shared hit=13505
+                    ->  Parallel Bitmap Heap Scan on trains t  (cost=25.32..2676.17 rows=779 width=12) (actual time=0.051..0.329 rows=1609 loops=2)
+                          Recheck Cond: ((line_id = $0) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
+                          Heap Blocks: exact=93
+                          Buffers: shared hit=135
+                          ->  Bitmap Index Scan on ix_trains_line_date  (cost=0.00..24.98 rows=1325 width=0) (actual time=0.065..0.065 rows=3218 loops=1)
+                                Index Cond: ((line_id = $0) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
+                                Buffers: shared hit=6
+                    ->  Index Scan using stops_2019_01_pkey on stops_2019_01 s  (cost=0.42..6.59 rows=1 width=13) (actual time=0.002..0.005 rows=11 loops=3218)
+                          Index Cond: ((service_date = t.service_date) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date) AND (train_run_id = t.train_run_id))
+                          Filter: (status <> 'cancelled'::text)
+                          Rows Removed by Filter: 0
+                          Buffers: shared hit=13370
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.491 ms
+Execution Time: 28.023 ms
