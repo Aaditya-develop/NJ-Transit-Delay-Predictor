@@ -1,0 +1,14 @@
+model,stage,auc,ci_low,ci_high
+Baseline,-,0.6274,0.6219,0.6338
+Logistic regression,S,0.6626,0.6554,0.6697
+Random forest,S,0.736,0.7294,0.7425
+XGBoost,S,0.7473,0.7416,0.753
+Logistic regression,S+W,0.6629,0.6547,0.6705
+Random forest,S+W,0.7271,0.719,0.735
+XGBoost,S+W,0.7349,0.7249,0.7433
+Logistic regression,S+W+E,0.6619,0.6539,0.6695
+Random forest,S+W+E,0.7267,0.7187,0.7344
+XGBoost,S+W+E,0.7338,0.7239,0.7421
+Logistic regression,S+W+E+L,0.9291,0.925,0.9328
+Random forest,S+W+E+L,0.9432,0.9383,0.9474
+XGBoost,S+W+E+L,0.9469,0.9421,0.951

@@ -1,0 +1,12 @@
+feature,n_on,mean_shap_on,mean_shap_off
+snow_flag,722,0.1503,-0.0024
+freezing_rain_flag,158,0.0151,-0.0
+rain_flag,2471,0.0138,-0.0012
+heavy_precip_flag,130,-0.006,1e-04
+cold_flag,195,0.0098,-0.0002
+wind_flag,479,-0.001,0.0
+event_at_station,311,0.0364,-0.0003
+events_any_venue,7523,0.0176,-0.0038
+nfl_window,589,0.0675,-0.0009
+nhl_window,4767,0.0079,0.0003
+nba_window,2596,0.016,-0.0007

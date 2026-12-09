@@ -1,0 +1,11 @@
+{
+  "xgb": {
+    "max_depth": 10,
+    "min_child_weight": 50
+  },
+  "rf": {
+    "min_samples_leaf": 30,
+    "max_features": 0.5
+  },
+  "lr_C": 0.01
+}

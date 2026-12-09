@@ -1,0 +1,16 @@
+model,period,stops,observed_late,mean_predicted,auc,brier
+Baseline|-,Mar 1-15 2020 (before shutdown),107071,0.2159,0.2678,0.6501,0.1634
+Baseline|-,Mar 16 - May 18 2020 (shutdown),318585,0.1228,0.2755,0.5927,0.1317
+Baseline|-,All stress months,425656,0.1462,0.2736,0.6073,0.1397
+Logistic regression|S+W+E,Mar 1-15 2020 (before shutdown),107071,0.2159,0.2224,0.6478,0.1618
+Logistic regression|S+W+E,Mar 16 - May 18 2020 (shutdown),318585,0.1228,0.2412,0.629,0.1221
+Logistic regression|S+W+E,All stress months,425656,0.1462,0.2365,0.6259,0.1321
+Random forest|S+W+E,Mar 1-15 2020 (before shutdown),107071,0.2159,0.2389,0.7455,0.147
+Random forest|S+W+E,Mar 16 - May 18 2020 (shutdown),318585,0.1228,0.2339,0.6746,0.1225
+Random forest|S+W+E,All stress months,425656,0.1462,0.2351,0.698,0.1287
+XGBoost|S+W+E,Mar 1-15 2020 (before shutdown),107071,0.2159,0.2273,0.7429,0.1475
+XGBoost|S+W+E,Mar 16 - May 18 2020 (shutdown),318585,0.1228,0.2303,0.6831,0.1211
+XGBoost|S+W+E,All stress months,425656,0.1462,0.2295,0.7007,0.1277
+XGBoost|S+W+E+L,Mar 1-15 2020 (before shutdown),107071,0.2159,0.2191,0.9612,0.0516
+XGBoost|S+W+E+L,Mar 16 - May 18 2020 (shutdown),318585,0.1228,0.1412,0.9559,0.0378
+XGBoost|S+W+E+L,All stress months,425656,0.1462,0.1608,0.9585,0.0413

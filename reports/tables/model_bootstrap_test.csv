@@ -1,0 +1,19 @@
+model,comparison,from,to,delta_auc,ci_low,ci_high,verdict,meaningful_gain_0.01
+Logistic regression,add weather,S,S+W,0.0003,-0.002,0.0025,no clear change,False
+Logistic regression,add events,S+W,S+W+E,-0.001,-0.002,0.0001,no clear change,False
+Logistic regression,weather + events,S,S+W+E,-0.0007,-0.0032,0.0018,no clear change,False
+Logistic regression,add previous-stop delay,S+W+E,S+W+E+L,0.2672,0.26,0.2751,gain,True
+Random forest,add weather,S,S+W,-0.0089,-0.0125,-0.0056,loss,False
+Random forest,add events,S+W,S+W+E,-0.0004,-0.0011,0.0005,no clear change,False
+Random forest,weather + events,S,S+W+E,-0.0093,-0.0129,-0.0062,loss,False
+Random forest,add previous-stop delay,S+W+E,S+W+E+L,0.2165,0.2082,0.2246,gain,True
+XGBoost,add weather,S,S+W,-0.0124,-0.0198,-0.0064,loss,False
+XGBoost,add events,S+W,S+W+E,-0.0011,-0.0024,0.0002,no clear change,False
+XGBoost,weather + events,S,S+W+E,-0.0135,-0.0208,-0.0079,loss,False
+XGBoost,add previous-stop delay,S+W+E,S+W+E+L,0.2131,0.205,0.2211,gain,True
+XGBoost vs LR (S),model choice,S,S,0.0847,0.08,0.0893,gain,True
+XGBoost vs RF (S),model choice,S,S,0.0113,0.0083,0.014,gain,True
+XGBoost (S) vs baseline,model choice,-,S,0.1199,0.1119,0.1272,gain,True
+XGBoost vs LR (S+W+E),model choice,S+W+E,S+W+E,0.0719,0.0631,0.0795,gain,True
+XGBoost vs RF (S+W+E),model choice,S+W+E,S+W+E,0.0071,0.0029,0.0105,gain,False
+XGBoost (S+W+E) vs baseline,model choice,-,S+W+E,0.1064,0.0954,0.1166,gain,True

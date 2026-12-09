@@ -1,0 +1,11 @@
+{
+  "rows": {
+    "train": 3530753,
+    "test": 865636,
+    "valid": 848889,
+    "stress": 425656
+  },
+  "train_sample_xgb": 1200000,
+  "train_sample_lr": 600000,
+  "test_late5_rate": 0.2719734391822891
+}
