@@ -1,36 +1,36 @@
-GroupAggregate  (cost=8954.49..8954.52 rows=1 width=44) (actual time=33.152..39.258 rows=31 loops=1)
+GroupAggregate  (cost=8835.05..8835.08 rows=1 width=44) (actual time=28.707..33.187 rows=31 loops=1)
   Group Key: t.service_date
-  Buffers: shared hit=13591
+  Buffers: shared hit=13590
   InitPlan 1 (returns $0)
-    ->  Index Scan using lines_line_name_key on lines  (cost=0.15..8.17 rows=1 width=2) (actual time=0.007..0.009 rows=1 loops=1)
+    ->  Index Scan using lines_line_name_key on lines  (cost=0.15..8.17 rows=1 width=2) (actual time=0.009..0.010 rows=1 loops=1)
           Index Cond: (line_name = 'Northeast Corridor'::text)
           Buffers: shared hit=2
-  ->  Sort  (cost=8946.32..8946.33 rows=1 width=5) (actual time=33.025..35.086 rows=35922 loops=1)
+  ->  Sort  (cost=8826.88..8826.89 rows=1 width=5) (actual time=28.594..30.225 rows=35922 loops=1)
         Sort Key: t.service_date
         Sort Method: quicksort  Memory: 2659kB
-        Buffers: shared hit=13591
-        ->  Gather  (cost=1483.51..8946.31 rows=1 width=5) (actual time=1.149..28.855 rows=35922 loops=1)
+        Buffers: shared hit=13590
+        ->  Gather  (cost=1466.28..8826.87 rows=1 width=5) (actual time=0.957..25.299 rows=35922 loops=1)
               Workers Planned: 2
               Params Evaluated: $0
               Workers Launched: 2
-              Buffers: shared hit=13591
-              ->  Nested Loop  (cost=483.51..7946.21 rows=1 width=5) (actual time=0.308..8.595 rows=11974 loops=3)
-                    Buffers: shared hit=13589
-                    ->  Parallel Bitmap Heap Scan on trains t  (cost=483.09..4288.78 rows=554 width=12) (actual time=0.282..0.755 rows=1073 loops=3)
+              Buffers: shared hit=13590
+              ->  Nested Loop  (cost=466.28..7826.77 rows=1 width=5) (actual time=0.217..6.115 rows=11974 loops=3)
+                    Buffers: shared hit=13588
+                    ->  Parallel Bitmap Heap Scan on trains t  (cost=465.86..4267.76 rows=535 width=12) (actual time=0.202..0.583 rows=1073 loops=3)
                           Recheck Cond: ((service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
                           Filter: (line_id = $0)
                           Rows Removed by Filter: 3945
-                          Heap Blocks: exact=122
+                          Heap Blocks: exact=126
                           Buffers: shared hit=218
-                          ->  Bitmap Index Scan on trains_service_date_train_id_key  (cost=0.00..482.75 rows=14633 width=0) (actual time=0.776..0.776 rows=15054 loops=1)
+                          ->  Bitmap Index Scan on trains_service_date_train_id_key  (cost=0.00..465.54 rows=14112 width=0) (actual time=0.557..0.558 rows=15054 loops=1)
                                 Index Cond: ((service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
                                 Buffers: shared hit=89
-                    ->  Index Scan using stops_2019_01_pkey on stops_2019_01 s  (cost=0.42..6.59 rows=1 width=13) (actual time=0.003..0.006 rows=11 loops=3218)
+                    ->  Index Scan using stops_2019_01_pkey on stops_2019_01 s  (cost=0.42..6.64 rows=1 width=13) (actual time=0.002..0.004 rows=11 loops=3218)
                           Index Cond: ((service_date = t.service_date) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date) AND (train_run_id = t.train_run_id))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
-                          Buffers: shared hit=13371
+                          Buffers: shared hit=13370
 Planning:
   Buffers: shared hit=16
-Planning Time: 0.577 ms
-Execution Time: 39.357 ms
+Planning Time: 0.491 ms
+Execution Time: 33.242 ms

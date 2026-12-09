@@ -1,150 +1,150 @@
-Finalize GroupAggregate  (cost=139881.65..139920.73 rows=2 width=41) (actual time=554.607..560.639 rows=3 loops=1)
+Finalize GroupAggregate  (cost=139876.09..139914.31 rows=2 width=41) (actual time=457.894..461.573 rows=3 loops=1)
   Group Key: ((w.prcp_mm > '0'::double precision))
-  Buffers: shared hit=72 read=86952
-  ->  Gather Merge  (cost=139881.65..139920.66 rows=4 width=41) (actual time=554.462..560.582 rows=3 loops=1)
+  Buffers: shared hit=80 read=87415
+  ->  Gather Merge  (cost=139876.09..139914.24 rows=4 width=41) (actual time=457.815..461.555 rows=4 loops=1)
         Workers Planned: 2
         Workers Launched: 2
-        Buffers: shared hit=72 read=86952
-        ->  Partial GroupAggregate  (cost=138881.63..138920.18 rows=2 width=41) (actual time=512.532..512.599 rows=1 loops=3)
+        Buffers: shared hit=80 read=87415
+        ->  Partial GroupAggregate  (cost=138876.07..138913.76 rows=2 width=41) (actual time=422.914..422.968 rows=1 loops=3)
               Group Key: ((w.prcp_mm > '0'::double precision))
-              Buffers: shared hit=72 read=86952
-              ->  Sort  (cost=138881.63..138889.33 rows=3082 width=2) (actual time=512.214..512.362 rows=2512 loops=3)
+              Buffers: shared hit=80 read=87415
+              ->  Sort  (cost=138876.07..138883.60 rows=3013 width=2) (actual time=422.653..422.774 rows=2512 loops=3)
                     Sort Key: ((w.prcp_mm > '0'::double precision))
                     Sort Method: quicksort  Memory: 428kB
-                    Buffers: shared hit=72 read=86952
+                    Buffers: shared hit=80 read=87415
                     Worker 0:  Sort Method: quicksort  Memory: 25kB
                     Worker 1:  Sort Method: quicksort  Memory: 25kB
-                    ->  Hash Join  (cost=1416.85..138703.03 rows=3082 width=2) (actual time=423.459..511.835 rows=2512 loops=3)
+                    ->  Hash Join  (cost=1417.37..138701.96 rows=3013 width=2) (actual time=339.566..422.340 rows=2512 loops=3)
                           Hash Cond: (s.sched_hour_utc = w.obs_utc)
-                          Buffers: shared read=86948
-                          ->  Parallel Append  (cost=0.00..137235.89 rows=3098 width=13) (actual time=414.924..502.720 rows=2512 loops=3)
+                          Buffers: shared hit=8 read=87411
+                          ->  Parallel Append  (cost=0.00..137235.48 rows=3015 width=13) (actual time=329.934..409.530 rows=2512 loops=3)
                                 Buffers: shared read=86503
-                                ->  Parallel Seq Scan on stops_2018_05 s_3  (cost=0.00..5940.86 rows=1 width=13) (actual time=315.953..315.954 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_05 s_3  (cost=0.00..5940.86 rows=1 width=13) (actual time=214.300..214.300 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 254023
                                       Buffers: shared read=3824
-                                ->  Parallel Seq Scan on stops_2018_08 s_6  (cost=0.00..5889.61 rows=1 width=13) (actual time=165.205..165.205 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_08 s_6  (cost=0.00..5889.61 rows=1 width=13) (actual time=143.535..143.535 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 252193
                                       Buffers: shared read=3788
-                                ->  Parallel Seq Scan on stops_2018_07 s_5  (cost=0.00..5727.44 rows=1 width=13) (actual time=31.742..31.743 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_07 s_5  (cost=0.00..5727.44 rows=1 width=13) (actual time=28.587..28.587 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 244973
                                       Buffers: shared read=3686
-                                ->  Parallel Seq Scan on stops_2018_04 s_2  (cost=0.00..5675.23 rows=1 width=13) (actual time=30.776..30.776 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_04 s_2  (cost=0.00..5675.23 rows=1 width=13) (actual time=38.057..38.057 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 242787
                                       Buffers: shared read=3652
-                                ->  Parallel Seq Scan on stops_2018_03 s_1  (cost=0.00..5666.50 rows=1 width=13) (actual time=43.567..43.567 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_03 s_1  (cost=0.00..5666.50 rows=1 width=13) (actual time=47.853..47.853 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 242820
                                       Buffers: shared read=3643
-                                ->  Parallel Seq Scan on stops_2018_06 s_4  (cost=0.00..5554.32 rows=1 width=13) (actual time=37.600..37.600 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_06 s_4  (cost=0.00..5554.32 rows=1 width=13) (actual time=27.205..27.205 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 237878
                                       Buffers: shared read=3572
-                                ->  Parallel Seq Scan on stops_2020_03 s_25  (cost=0.00..5355.02 rows=1 width=13) (actual time=21.388..21.389 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2020_03 s_25  (cost=0.00..5355.02 rows=1 width=13) (actual time=20.179..20.179 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 200177
                                       Buffers: shared read=3000
-                                ->  Parallel Seq Scan on stops_2018_10 s_8  (cost=0.00..5296.69 rows=1 width=13) (actual time=72.433..72.433 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_10 s_8  (cost=0.00..5296.69 rows=1 width=13) (actual time=49.109..49.110 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 226403
                                       Buffers: shared read=3410
-                                ->  Parallel Seq Scan on stops_2019_10 s_20  (cost=0.00..5284.46 rows=1 width=13) (actual time=27.407..27.407 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_10 s_20  (cost=0.00..5284.46 rows=1 width=13) (actual time=23.835..23.835 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 225775
                                       Buffers: shared read=3403
-                                ->  Parallel Seq Scan on stops_2020_01 s_23  (cost=0.00..5260.78 rows=1 width=13) (actual time=26.335..26.335 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2020_01 s_23  (cost=0.00..5260.78 rows=1 width=13) (actual time=23.288..23.288 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 225094
                                       Buffers: shared read=3385
-                                ->  Parallel Seq Scan on stops_2019_05 s_15  (cost=0.00..5233.77 rows=1 width=13) (actual time=26.037..26.037 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_05 s_15  (cost=0.00..5233.77 rows=1 width=13) (actual time=29.817..29.817 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 223652
                                       Buffers: shared read=3370
-                                ->  Parallel Seq Scan on stops_2019_12 s_22  (cost=0.00..5220.33 rows=1 width=13) (actual time=59.341..59.341 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_12 s_22  (cost=0.00..5220.33 rows=1 width=13) (actual time=29.361..29.361 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 223240
                                       Buffers: shared read=3360
-                                ->  Parallel Seq Scan on stops_2019_02 s_12  (cost=0.00..5176.98 rows=1 width=13) (actual time=21.430..21.431 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_02 s_12  (cost=0.00..5176.98 rows=1 width=13) (actual time=35.532..35.532 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 193033
                                       Buffers: shared read=2906
-                                ->  Parallel Seq Scan on stops_2018_09 s_7  (cost=0.00..5157.77 rows=1 width=13) (actual time=35.037..35.037 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_09 s_7  (cost=0.00..5157.77 rows=1 width=13) (actual time=21.292..21.292 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 220652
                                       Buffers: shared read=3319
-                                ->  Parallel Seq Scan on stops_2019_11 s_21  (cost=0.00..5061.23 rows=1 width=13) (actual time=23.276..23.277 rows=0 loops=2)
+                                ->  Parallel Seq Scan on stops_2019_11 s_21  (cost=0.00..5061.23 rows=1 width=13) (actual time=20.797..20.798 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
-                                      Rows Removed by Filter: 108194
+                                      Rows Removed by Filter: 216388
                                       Buffers: shared read=3258
-                                ->  Parallel Seq Scan on stops_2019_07 s_17  (cost=0.00..5029.07 rows=1 width=13) (actual time=17.613..17.613 rows=0 loops=2)
+                                ->  Parallel Seq Scan on stops_2019_07 s_17  (cost=0.00..5029.07 rows=1 width=13) (actual time=19.860..19.861 rows=0 loops=2)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 107584
                                       Buffers: shared read=3236
-                                ->  Parallel Seq Scan on stops_2018_12 s_10  (cost=0.00..5025.01 rows=1 width=13) (actual time=19.244..19.327 rows=2 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_12 s_10  (cost=0.00..5025.01 rows=4 width=13) (actual time=10.559..10.592 rows=1 loops=2)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
-                                      Rows Removed by Filter: 187339
+                                      Rows Removed by Filter: 93670
                                       Buffers: shared read=2821
-                                ->  Parallel Seq Scan on stops_2019_03 s_13  (cost=0.00..4994.62 rows=1 width=13) (actual time=37.397..37.397 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_03 s_13  (cost=0.00..4994.62 rows=1 width=13) (actual time=37.556..37.557 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 213315
                                       Buffers: shared read=3217
-                                ->  Parallel Seq Scan on stops_2019_04 s_14  (cost=0.00..4984.71 rows=1 width=13) (actual time=47.713..47.713 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_04 s_14  (cost=0.00..4984.71 rows=1 width=13) (actual time=35.323..35.323 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 212965
                                       Buffers: shared read=3210
-                                ->  Parallel Seq Scan on stops_2019_08 s_18  (cost=0.00..4956.69 rows=1 width=13) (actual time=59.984..59.984 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_08 s_18  (cost=0.00..4956.69 rows=1 width=13) (actual time=36.796..36.797 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 212003
                                       Buffers: shared read=3190
-                                ->  Parallel Seq Scan on stops_2018_11 s_9  (cost=0.00..4931.73 rows=1 width=13) (actual time=29.817..29.817 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2018_11 s_9  (cost=0.00..4931.73 rows=1 width=13) (actual time=38.416..38.416 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 210807
                                       Buffers: shared read=3175
-                                ->  Parallel Seq Scan on stops_2019_06 s_16  (cost=0.00..4929.42 rows=1 width=13) (actual time=23.947..23.948 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_06 s_16  (cost=0.00..4929.42 rows=1 width=13) (actual time=34.520..34.520 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 211010
                                       Buffers: shared read=3171
-                                ->  Parallel Seq Scan on stops_2019_01 s_11  (cost=0.00..4897.35 rows=3072 width=13) (actual time=0.073..33.919 rows=7534 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_01 s_11  (cost=0.00..4897.35 rows=2987 width=13) (actual time=0.126..42.808 rows=7534 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 201668
                                       Buffers: shared read=3154
-                                ->  Parallel Seq Scan on stops_2020_02 s_24  (cost=0.00..4869.57 rows=1 width=13) (actual time=61.913..61.914 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2020_02 s_24  (cost=0.00..4869.57 rows=1 width=13) (actual time=38.180..38.181 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 208269
                                       Buffers: shared read=3134
-                                ->  Parallel Seq Scan on stops_2019_09 s_19  (cost=0.00..4865.54 rows=1 width=13) (actual time=58.910..58.910 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2019_09 s_19  (cost=0.00..4865.54 rows=1 width=13) (actual time=33.772..33.772 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 208145
                                       Buffers: shared read=3131
-                                ->  Parallel Seq Scan on stops_2020_04 s_26  (cost=0.00..3912.13 rows=1 width=13) (actual time=23.179..23.179 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2020_04 s_26  (cost=0.00..3912.13 rows=1 width=13) (actual time=16.952..16.953 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 146551
                                       Buffers: shared read=2188
-                                ->  Parallel Seq Scan on stops_2020_05 s_27  (cost=0.00..2323.58 rows=1 width=13) (actual time=115.225..115.225 rows=0 loops=1)
+                                ->  Parallel Seq Scan on stops_2020_05 s_27  (cost=0.00..2323.58 rows=1 width=13) (actual time=99.971..99.972 rows=0 loops=1)
                                       Filter: ((scheduled_local >= '2019-01-01 00:00:00'::timestamp without time zone) AND (scheduled_local < '2019-02-01 00:00:00'::timestamp without time zone) AND (status <> 'cancelled'::text) AND (to_station_id = 105))
                                       Rows Removed by Filter: 87004
                                       Buffers: shared read=1300
-                          ->  Hash  (cost=1168.89..1168.89 rows=19837 width=16) (actual time=25.385..25.388 rows=19848 loops=1)
+                          ->  Hash  (cost=1169.13..1169.13 rows=19859 width=16) (actual time=14.298..14.302 rows=19848 loops=2)
                                 Buckets: 32768  Batches: 1  Memory Usage: 1187kB
-                                Buffers: shared read=445
-                                ->  Hash Join  (cost=7.10..1168.89 rows=19837 width=16) (actual time=0.058..18.316 rows=19848 loops=1)
+                                Buffers: shared hit=8 read=896
+                                ->  Hash Join  (cost=7.10..1169.13 rows=19859 width=16) (actual time=0.085..11.937 rows=19848 loops=2)
                                       Hash Cond: (w.wx_station_code = st.wx_station_code)
-                                      Buffers: shared read=445
-                                      ->  Seq Scan on weather_hourly w  (cost=0.00..836.91 rows=39691 width=17) (actual time=0.008..4.396 rows=39691 loops=1)
-                                            Buffers: shared read=440
-                                      ->  Hash  (cost=7.09..7.09 rows=1 width=9) (actual time=0.036..0.037 rows=1 loops=1)
+                                      Buffers: shared hit=8 read=896
+                                      ->  Seq Scan on weather_hourly w  (cost=0.00..836.91 rows=39691 width=17) (actual time=0.011..5.662 rows=39691 loops=2)
+                                            Buffers: shared read=880
+                                      ->  Hash  (cost=7.09..7.09 rows=1 width=9) (actual time=0.044..0.046 rows=1 loops=2)
                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
-                                            Buffers: shared read=5
-                                            ->  Seq Scan on stations st  (cost=0.00..7.09 rows=1 width=9) (actual time=0.025..0.030 rows=1 loops=1)
+                                            Buffers: shared read=10
+                                            ->  Seq Scan on stations st  (cost=0.00..7.09 rows=1 width=9) (actual time=0.029..0.034 rows=1 loops=2)
                                                   Filter: (station_id = 105)
                                                   Rows Removed by Filter: 166
-                                                  Buffers: shared read=5
-Planning Time: 1.693 ms
+                                                  Buffers: shared read=10
+Planning Time: 1.575 ms
 JIT:
   Functions: 399
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 41.554 ms, Inlining 0.000 ms, Optimization 29.953 ms, Emission 456.582 ms, Total 528.089 ms
-Execution Time: 570.577 ms
+  Timing: Generation 38.162 ms, Inlining 0.000 ms, Optimization 31.015 ms, Emission 364.170 ms, Total 433.346 ms
+Execution Time: 469.775 ms

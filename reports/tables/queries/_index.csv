@@ -1,0 +1,13 @@
+query,purpose,rows,seconds
+q01_otp_grouping_sets,"Train-level on-time % (NJ Transit rule) per line, per month and overall in one pass (GROUPING SETS)",36,0.28
+q02_station_delay_profile,"Per-station late share, median and 90th-percentile delay, ranked with window functions (RANK, NTILE)",165,7.92
+q03_delay_added_by_segment,"Where delay is created: minutes added between consecutive stops (LAG), averaged per track segment",20,6.12
+q04_bad_day_streaks,Gaps-and-islands: longest runs of consecutive days on which a line had 40%+ of stops 5+ min late,15,0.0
+q05_weather_matched_sql,"Late share under each weather condition vs clear-weather stops of the same line, hour, weekday and month (unpivot with LATERAL VALUES)",7,7.06
+q06_games_vs_same_slot,"Each game's window at its venue station vs the same station and clock window one week before and after (LATERAL), summarised by league",5,5.21
+q07_scrape_vs_official,"Monthly on-time % rebuilt from the scrape vs NJ Transit's published numbers: gap, correlation and slope per line group",8,0.24
+q08_worst_days_context,"The 12 worst days system-wide, with that day's weather, games, and worst line (LATERAL top-1)",12,0.04
+q09_data_quality_by_month,"Data-quality audit per month with FILTER aggregates: rows, cancelled, estimated (no real arrival time), DST-adjusted",27,7.04
+q10_hour_weekday_pivot,Late share by scheduled hour with one column per weekday (conditional-aggregation pivot),24,1.21
+q11_propagation_by_trip_progress,"How delay builds along a trip: mean delay and late share by tenth of the trip (width_bucket), plus the share of trips already late at the start",10,1.3
+q12_etl_audit,"Row counts through every cleaning step, straight from the ETL log",24,0.0

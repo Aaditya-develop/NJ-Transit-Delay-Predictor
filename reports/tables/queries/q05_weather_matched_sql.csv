@@ -1,0 +1,8 @@
+condition,stops,observed_late_pct,expected_late_pct,excess_pts,ratio
+Cold (-7 C or below),37914,36.3,23.7,12.6,1.53
+Heavy precipitation (4+ mm/h),53560,38.5,28.0,10.5,1.38
+Snow,71955,34.5,25.5,9.0,1.35
+High wind (40+ km/h),67331,32.6,25.9,6.7,1.26
+Freezing rain / sleet,15000,32.4,26.5,5.9,1.22
+Rain,415347,31.9,27.2,4.7,1.17
+Heat (32+ C),113040,31.5,30.3,1.2,1.04

@@ -1,154 +1,154 @@
-Finalize GroupAggregate  (cost=971406.55..971407.34 rows=3 width=44) (actual time=8321.139..8361.619 rows=3 loops=1)
+Finalize GroupAggregate  (cost=983525.90..983526.69 rows=3 width=44) (actual time=6134.816..6145.615 rows=3 loops=1)
   Group Key: w.league
-  Buffers: shared hit=29 read=86507 written=3, temp read=35881 written=36190
-  ->  Gather Merge  (cost=971406.55..971407.25 rows=6 width=44) (actual time=8321.087..8361.566 rows=9 loops=1)
+  Buffers: shared hit=29 read=86507, temp read=35920 written=36190
+  ->  Gather Merge  (cost=983525.90..983526.60 rows=6 width=44) (actual time=6134.752..6145.552 rows=9 loops=1)
         Workers Planned: 2
         Workers Launched: 2
-        Buffers: shared hit=29 read=86507 written=3, temp read=35881 written=36190
-        ->  Sort  (cost=970406.53..970406.53 rows=3 width=44) (actual time=8191.234..8191.247 rows=3 loops=3)
+        Buffers: shared hit=29 read=86507, temp read=35920 written=36190
+        ->  Sort  (cost=982525.87..982525.88 rows=3 width=44) (actual time=6069.880..6069.894 rows=3 loops=3)
               Sort Key: w.league
               Sort Method: quicksort  Memory: 25kB
-              Buffers: shared hit=29 read=86507 written=3, temp read=35881 written=36190
+              Buffers: shared hit=29 read=86507, temp read=35920 written=36190
               Worker 0:  Sort Method: quicksort  Memory: 25kB
               Worker 1:  Sort Method: quicksort  Memory: 25kB
-              ->  Partial HashAggregate  (cost=970406.47..970406.50 rows=3 width=44) (actual time=8191.194..8191.206 rows=3 loops=3)
+              ->  Partial HashAggregate  (cost=982525.82..982525.85 rows=3 width=44) (actual time=6069.849..6069.863 rows=3 loops=3)
                     Group Key: w.league
                     Batches: 1  Memory Usage: 24kB
-                    Buffers: shared hit=14 read=86506 written=3, temp read=35881 written=36190
+                    Buffers: shared hit=14 read=86506, temp read=35920 written=36190
                     Worker 0:  Batches: 1  Memory Usage: 24kB
                     Worker 1:  Batches: 1  Memory Usage: 24kB
-                    ->  Merge Join  (cost=466810.62..944202.74 rows=2620373 width=5) (actual time=3952.983..8187.641 rows=9119 loops=3)
+                    ->  Merge Join  (cost=466896.82..955683.36 rows=2684246 width=5) (actual time=2973.316..6066.674 rows=9119 loops=3)
                           Merge Cond: (s.to_station_id = w.station_id)
                           Join Filter: ((s.scheduled_local >= w.win_start_local) AND (s.scheduled_local <= w.win_end_local))
                           Rows Removed by Join Filter: 19077442
-                          Buffers: shared hit=14 read=86506 written=3, temp read=35881 written=36190
-                          ->  Sort  (cost=460906.28..466813.24 rows=2362784 width=13) (actual time=3646.852..3936.974 rows=1857268 loops=3)
+                          Buffers: shared hit=14 read=86506, temp read=35920 written=36190
+                          ->  Sort  (cost=460887.47..466794.18 rows=2362684 width=13) (actual time=2782.424..3004.805 rows=1857268 loops=3)
                                 Sort Key: s.to_station_id
-                                Sort Method: external merge  Disk: 46000kB
-                                Buffers: shared hit=8 read=86503 written=3, temp read=35881 written=36190
-                                Worker 0:  Sort Method: external merge  Disk: 45920kB
-                                Worker 1:  Sort Method: external merge  Disk: 52592kB
-                                ->  Parallel Append  (cost=0.00..130015.30 rows=2362784 width=13) (actual time=1999.208..2781.530 rows=1890311 loops=3)
-                                      Buffers: shared read=86503 written=3
-                                      ->  Parallel Seq Scan on stops_2018_05 s_3  (cost=0.00..5147.04 rows=104947 width=13) (actual time=1969.379..2081.698 rows=251772 loops=1)
+                                Sort Method: external merge  Disk: 43760kB
+                                Buffers: shared hit=8 read=86503, temp read=35920 written=36190
+                                Worker 0:  Sort Method: external merge  Disk: 50536kB
+                                Worker 1:  Sort Method: external merge  Disk: 50216kB
+                                ->  Parallel Append  (cost=0.00..130014.80 rows=2362684 width=13) (actual time=1562.378..2158.249 rows=1890311 loops=3)
+                                      Buffers: shared read=86503
+                                      ->  Parallel Seq Scan on stops_2018_05 s_3  (cost=0.00..5147.04 rows=104972 width=13) (actual time=1415.373..1504.087 rows=251772 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2251
                                             Buffers: shared read=3824
-                                      ->  Parallel Seq Scan on stops_2018_08 s_6  (cost=0.00..5101.51 rows=102303 width=13) (actual time=1936.611..2018.388 rows=245873 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_08 s_6  (cost=0.00..5101.51 rows=102348 width=13) (actual time=1625.684..1662.339 rows=245873 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 6320
                                             Buffers: shared read=3788
-                                      ->  Parallel Seq Scan on stops_2018_07 s_5  (cost=0.00..4961.90 rows=100589 width=13) (actual time=0.076..79.855 rows=241448 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_07 s_5  (cost=0.00..4961.90 rows=100572 width=13) (actual time=0.062..79.650 rows=241448 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 3525
                                             Buffers: shared read=3686
-                                      ->  Parallel Seq Scan on stops_2018_04 s_2  (cost=0.00..4916.52 rows=100042 width=13) (actual time=0.056..76.008 rows=240063 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_04 s_2  (cost=0.00..4916.52 rows=100045 width=13) (actual time=0.074..49.812 rows=240063 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2724
-                                            Buffers: shared read=3652 written=1
-                                      ->  Parallel Seq Scan on stops_2018_03 s_1  (cost=0.00..4907.69 rows=99482 width=13) (actual time=0.093..77.462 rows=238583 loops=1)
+                                            Buffers: shared read=3652
+                                      ->  Parallel Seq Scan on stops_2018_03 s_1  (cost=0.00..4907.69 rows=99394 width=13) (actual time=0.071..60.667 rows=238583 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 4237
                                             Buffers: shared read=3643
-                                      ->  Parallel Seq Scan on stops_2018_06 s_4  (cost=0.00..4810.95 rows=97675 width=13) (actual time=0.067..45.866 rows=234658 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_06 s_4  (cost=0.00..4810.95 rows=97768 width=13) (actual time=0.072..33.564 rows=234658 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 3220
                                             Buffers: shared read=3572
-                                      ->  Parallel Seq Scan on stops_2018_10 s_8  (cost=0.00..4589.18 rows=93407 width=13) (actual time=0.072..50.596 rows=223786 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_10 s_8  (cost=0.00..4589.18 rows=93250 width=13) (actual time=0.075..51.557 rows=223786 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2617
                                             Buffers: shared read=3410
-                                      ->  Parallel Seq Scan on stops_2019_10 s_20  (cost=0.00..4578.91 rows=93280 width=13) (actual time=0.073..39.331 rows=223913 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_10 s_20  (cost=0.00..4578.91 rows=93317 width=13) (actual time=0.093..29.733 rows=223913 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 1862
                                             Buffers: shared read=3403
-                                      ->  Parallel Seq Scan on stops_2020_01 s_23  (cost=0.00..4557.36 rows=93242 width=13) (actual time=0.068..73.930 rows=223627 loops=1)
+                                      ->  Parallel Seq Scan on stops_2020_01 s_23  (cost=0.00..4557.36 rows=93251 width=13) (actual time=0.079..46.615 rows=223627 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 1467
                                             Buffers: shared read=3385
-                                      ->  Parallel Seq Scan on stops_2019_05 s_15  (cost=0.00..4534.85 rows=92371 width=13) (actual time=0.041..83.437 rows=221589 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_05 s_15  (cost=0.00..4534.85 rows=92331 width=13) (actual time=0.069..29.697 rows=221589 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2063
                                             Buffers: shared read=3370
-                                      ->  Parallel Seq Scan on stops_2019_12 s_22  (cost=0.00..4522.71 rows=91718 width=13) (actual time=0.066..65.829 rows=220269 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_12 s_22  (cost=0.00..4522.71 rows=91680 width=13) (actual time=0.074..61.938 rows=220269 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2971
                                             Buffers: shared read=3360
-                                      ->  Parallel Seq Scan on stops_2020_03 s_25  (cost=0.00..4471.89 rows=116742 width=13) (actual time=0.069..31.800 rows=198417 loops=1)
+                                      ->  Parallel Seq Scan on stops_2020_03 s_25  (cost=0.00..4471.89 rows=116813 width=13) (actual time=0.071..39.660 rows=198417 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 1760
                                             Buffers: shared read=3000
-                                      ->  Parallel Seq Scan on stops_2018_09 s_7  (cost=0.00..4468.23 rows=90565 width=13) (actual time=0.073..52.740 rows=217459 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_09 s_7  (cost=0.00..4468.23 rows=90587 width=13) (actual time=0.075..53.343 rows=217459 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 3193
                                             Buffers: shared read=3319
-                                      ->  Parallel Seq Scan on stops_2019_11 s_21  (cost=0.00..4385.02 rows=89167 width=13) (actual time=0.089..70.888 rows=214167 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_11 s_21  (cost=0.00..4385.02 rows=89260 width=13) (actual time=0.080..29.228 rows=214167 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2221
                                             Buffers: shared read=3258
-                                      ->  Parallel Seq Scan on stops_2019_07 s_17  (cost=0.00..4356.67 rows=87992 width=13) (actual time=0.066..32.373 rows=211145 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_07 s_17  (cost=0.00..4356.67 rows=87947 width=13) (actual time=0.078..35.372 rows=211145 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 4023
                                             Buffers: shared read=3236
-                                      ->  Parallel Seq Scan on stops_2019_03 s_13  (cost=0.00..4328.02 rows=88262 width=13) (actual time=0.065..34.190 rows=211769 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_03 s_13  (cost=0.00..4328.02 rows=88247 width=13) (actual time=0.091..27.083 rows=211769 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 1546
                                             Buffers: shared read=3217
-                                      ->  Parallel Seq Scan on stops_2019_02 s_12  (cost=0.00..4325.36 rows=110979 width=13) (actual time=0.056..44.897 rows=188625 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_02 s_12  (cost=0.00..4325.36 rows=111043 width=13) (actual time=0.063..17.852 rows=62875 loops=3)
                                             Filter: (status <> 'cancelled'::text)
-                                            Rows Removed by Filter: 4408
+                                            Rows Removed by Filter: 1469
                                             Buffers: shared read=2906
-                                      ->  Parallel Seq Scan on stops_2019_04 s_14  (cost=0.00..4319.19 rows=88040 width=13) (actual time=0.059..20.415 rows=70388 loops=3)
+                                      ->  Parallel Seq Scan on stops_2019_04 s_14  (cost=0.00..4319.19 rows=87946 width=13) (actual time=0.061..19.767 rows=105582 loops=2)
                                             Filter: (status <> 'cancelled'::text)
-                                            Rows Removed by Filter: 600
+                                            Rows Removed by Filter: 900
                                             Buffers: shared read=3210
-                                      ->  Parallel Seq Scan on stops_2019_08 s_18  (cost=0.00..4294.18 rows=87068 width=13) (actual time=0.035..50.363 rows=209101 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_08 s_18  (cost=0.00..4294.18 rows=86998 width=13) (actual time=0.044..50.813 rows=209101 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2902
                                             Buffers: shared read=3190
-                                      ->  Parallel Seq Scan on stops_2018_11 s_9  (cost=0.00..4272.95 rows=85901 width=13) (actual time=0.031..75.582 rows=206309 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_11 s_9  (cost=0.00..4272.95 rows=85939 width=13) (actual time=0.046..58.804 rows=206309 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 4498
-                                            Buffers: shared read=3175 written=1
-                                      ->  Parallel Seq Scan on stops_2019_06 s_16  (cost=0.00..4270.01 rows=86224 width=13) (actual time=0.053..60.667 rows=206933 loops=1)
+                                            Buffers: shared read=3175
+                                      ->  Parallel Seq Scan on stops_2019_06 s_16  (cost=0.00..4270.01 rows=86218 width=13) (actual time=0.541..30.260 rows=206933 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 4077
                                             Buffers: shared read=3171
-                                      ->  Parallel Seq Scan on stops_2019_01 s_11  (cost=0.00..4243.59 rows=86435 width=13) (actual time=0.043..46.303 rows=207435 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_01 s_11  (cost=0.00..4243.59 rows=86412 width=13) (actual time=0.063..42.488 rows=207435 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 1767
-                                            Buffers: shared read=3154 written=1
-                                      ->  Parallel Seq Scan on stops_2020_02 s_24  (cost=0.00..4218.73 rows=86510 width=13) (actual time=0.046..74.114 rows=207573 loops=1)
+                                            Buffers: shared read=3154
+                                      ->  Parallel Seq Scan on stops_2020_02 s_24  (cost=0.00..4218.73 rows=86466 width=13) (actual time=0.047..54.349 rows=207573 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 696
                                             Buffers: shared read=3134
-                                      ->  Parallel Seq Scan on stops_2019_09 s_19  (cost=0.00..4215.09 rows=85244 width=13) (actual time=0.058..32.367 rows=204730 loops=1)
+                                      ->  Parallel Seq Scan on stops_2019_09 s_19  (cost=0.00..4215.09 rows=85241 width=13) (actual time=0.045..33.484 rows=204730 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 3415
                                             Buffers: shared read=3131
-                                      ->  Parallel Seq Scan on stops_2018_12 s_10  (cost=0.00..4198.51 rows=107923 width=13) (actual time=0.048..30.277 rows=183287 loops=1)
+                                      ->  Parallel Seq Scan on stops_2018_12 s_10  (cost=0.00..4198.51 rows=107824 width=13) (actual time=0.039..23.542 rows=183287 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 4054
                                             Buffers: shared read=2821
-                                      ->  Parallel Seq Scan on stops_2020_04 s_26  (cost=0.00..3265.58 rows=83781 width=13) (actual time=0.075..56.168 rows=142721 loops=1)
+                                      ->  Parallel Seq Scan on stops_2020_04 s_26  (cost=0.00..3265.58 rows=83979 width=13) (actual time=0.033..37.754 rows=142721 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 3830
                                             Buffers: shared read=2188
-                                      ->  Parallel Seq Scan on stops_2020_05 s_27  (cost=0.00..1939.74 rows=49734 width=13) (actual time=2091.628..2106.513 rows=84518 loops=1)
+                                      ->  Parallel Seq Scan on stops_2020_05 s_27  (cost=0.00..1939.74 rows=49746 width=13) (actual time=1646.070..1656.492 rows=84518 loops=1)
                                             Filter: (status <> 'cancelled'::text)
                                             Rows Removed by Filter: 2486
                                             Buffers: shared read=1300
-                          ->  Sort  (cost=19.99..20.81 rows=328 width=24) (actual time=0.158..1612.843 rows=19031957 loops=3)
+                          ->  Sort  (cost=19.99..20.81 rows=328 width=24) (actual time=0.124..1142.699 rows=19031957 loops=3)
                                 Sort Key: w.station_id
                                 Sort Method: quicksort  Memory: 40kB
                                 Buffers: shared hit=6 read=3
                                 Worker 0:  Sort Method: quicksort  Memory: 40kB
                                 Worker 1:  Sort Method: quicksort  Memory: 40kB
-                                ->  Seq Scan on event_windows w  (cost=0.00..6.28 rows=328 width=24) (actual time=0.052..0.096 rows=328 loops=3)
+                                ->  Seq Scan on event_windows w  (cost=0.00..6.28 rows=328 width=24) (actual time=0.041..0.074 rows=328 loops=3)
                                       Buffers: shared hit=6 read=3
-Planning Time: 1.213 ms
+Planning Time: 1.095 ms
 JIT:
   Functions: 375
   Options: Inlining true, Optimization true, Expressions true, Deforming true
-  Timing: Generation 41.962 ms, Inlining 321.655 ms, Optimization 3407.369 ms, Emission 2269.916 ms, Total 6040.902 ms
-Execution Time: 8398.296 ms
+  Timing: Generation 30.326 ms, Inlining 241.785 ms, Optimization 2809.468 ms, Emission 1636.976 ms, Total 4718.556 ms
+Execution Time: 6157.173 ms

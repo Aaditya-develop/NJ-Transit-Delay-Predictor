@@ -1,0 +1,6 @@
+league,station_name,games,game_late_pct,control_late_pct,diff_pts,se_pts,games_worse_than_control
+NBA,New York Penn Station,80,16.6,16.9,-0.2,1.2,38
+NFL,Secaucus Lower Lvl,24,32.2,26.6,5.6,4.5,17
+NFL,Secaucus Upper Lvl,24,48.7,42.6,6.1,3.6,15
+NHL,New York Penn Station,86,19.8,19.6,0.2,1.6,43
+NHL,Newark Penn Station,87,27.5,25.9,1.5,1.7,41

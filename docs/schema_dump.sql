@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict nwaodn7FgfuTkKrlYvSpxp687plHMAip0tSS7ElPQbtkQi9r5kZ3lFw11NNth8v
+\restrict qXXJQG1zKlqwbzvMnuH67fzibxp9pSPUHFbcBPqKa55vphyvk2nmeW8i3NZDyUY
 
 -- Dumped from database version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 -- Dumped by pg_dump version 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
@@ -28,6 +28,199 @@ CREATE SCHEMA njt;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
+
+--
+-- Name: events; Type: TABLE; Schema: njt; Owner: -
+--
+
+CREATE TABLE njt.events (
+    event_id integer NOT NULL,
+    league text NOT NULL,
+    source_game_id text NOT NULL,
+    season text NOT NULL,
+    game_type text NOT NULL,
+    venue_id smallint NOT NULL,
+    home_team text NOT NULL,
+    away_team text NOT NULL,
+    start_utc timestamp with time zone NOT NULL,
+    CONSTRAINT events_league_check CHECK ((league = ANY (ARRAY['NFL'::text, 'NHL'::text, 'NBA'::text])))
+);
+
+
+--
+-- Name: holidays; Type: TABLE; Schema: njt; Owner: -
+--
+
+CREATE TABLE njt.holidays (
+    holiday_date date NOT NULL,
+    holiday_name text NOT NULL
+);
+
+
+--
+-- Name: stops; Type: TABLE; Schema: njt; Owner: -
+--
+
+CREATE TABLE njt.stops (
+    service_date date NOT NULL,
+    train_run_id bigint NOT NULL,
+    stop_sequence smallint NOT NULL,
+    from_station_id integer NOT NULL,
+    to_station_id integer NOT NULL,
+    scheduled_local timestamp without time zone NOT NULL,
+    scheduled_utc timestamp with time zone NOT NULL,
+    sched_hour_utc timestamp with time zone NOT NULL,
+    actual_utc timestamp with time zone,
+    delay_minutes numeric(7,2),
+    status text NOT NULL,
+    dst_flag text,
+    is_late5 boolean GENERATED ALWAYS AS ((delay_minutes >= (5)::numeric)) STORED,
+    is_late10 boolean GENERATED ALWAYS AS ((delay_minutes >= (10)::numeric)) STORED,
+    CONSTRAINT stops_check CHECK (((status = 'cancelled'::text) OR ((actual_utc IS NOT NULL) AND (delay_minutes IS NOT NULL)))),
+    CONSTRAINT stops_check1 CHECK (((scheduled_local >= (service_date)::timestamp without time zone) AND (scheduled_local < ((service_date)::timestamp without time zone + '30:00:00'::interval)))),
+    CONSTRAINT stops_delay_minutes_check CHECK ((delay_minutes >= (0)::numeric)),
+    CONSTRAINT stops_dst_flag_check CHECK ((dst_flag = ANY (ARRAY['ambiguous_first'::text, 'ambiguous_second'::text, 'nonexistent_shifted'::text]))),
+    CONSTRAINT stops_status_check CHECK ((status = ANY (ARRAY['departed'::text, 'estimated'::text, 'cancelled'::text]))),
+    CONSTRAINT stops_stop_sequence_check CHECK ((stop_sequence >= 1))
+)
+PARTITION BY RANGE (service_date);
+
+
+--
+-- Name: trains; Type: TABLE; Schema: njt; Owner: -
+--
+
+CREATE TABLE njt.trains (
+    train_run_id bigint NOT NULL,
+    service_date date NOT NULL,
+    train_id text NOT NULL,
+    line_id smallint NOT NULL,
+    origin_station_id integer NOT NULL,
+    dest_station_id integer NOT NULL,
+    n_stops smallint NOT NULL,
+    first_sched_local timestamp without time zone NOT NULL,
+    CONSTRAINT trains_n_stops_check CHECK ((n_stops >= 1))
+);
+
+
+--
+-- Name: weather_hourly; Type: TABLE; Schema: njt; Owner: -
+--
+
+CREATE TABLE njt.weather_hourly (
+    wx_station_code text NOT NULL,
+    obs_utc timestamp with time zone NOT NULL,
+    temp_c real,
+    rhum_pct real,
+    prcp_mm real,
+    snwd_cm real,
+    wdir_deg real,
+    wspd_kmh real,
+    wpgt_kmh real,
+    pres_hpa real,
+    cldc_okta real,
+    coco smallint,
+    CONSTRAINT weather_hourly_cldc_okta_check CHECK (((cldc_okta >= (0)::double precision) AND (cldc_okta <= (8)::double precision))),
+    CONSTRAINT weather_hourly_coco_check CHECK (((coco >= 1) AND (coco <= 27))),
+    CONSTRAINT weather_hourly_prcp_mm_check CHECK ((prcp_mm >= (0)::double precision)),
+    CONSTRAINT weather_hourly_pres_hpa_check CHECK (((pres_hpa >= (900)::double precision) AND (pres_hpa <= (1100)::double precision))),
+    CONSTRAINT weather_hourly_rhum_pct_check CHECK (((rhum_pct >= (0)::double precision) AND (rhum_pct <= (100)::double precision))),
+    CONSTRAINT weather_hourly_snwd_cm_check CHECK ((snwd_cm >= (0)::double precision)),
+    CONSTRAINT weather_hourly_temp_c_check CHECK (((temp_c >= ('-40'::integer)::double precision) AND (temp_c <= (50)::double precision))),
+    CONSTRAINT weather_hourly_wdir_deg_check CHECK (((wdir_deg >= (0)::double precision) AND (wdir_deg <= (360)::double precision))),
+    CONSTRAINT weather_hourly_wpgt_kmh_check CHECK ((wpgt_kmh >= (0)::double precision)),
+    CONSTRAINT weather_hourly_wspd_kmh_check CHECK ((wspd_kmh >= (0)::double precision))
+);
+
+
+--
+-- Name: weather_features; Type: MATERIALIZED VIEW; Schema: njt; Owner: -
+--
+
+CREATE MATERIALIZED VIEW njt.weather_features AS
+ SELECT wx_station_code,
+    obs_utc,
+    temp_c,
+    rhum_pct,
+    prcp_mm,
+    wspd_kmh,
+    wpgt_kmh,
+    coco,
+    sum(prcp_mm) OVER w3 AS prcp_3h_mm,
+    sum(prcp_mm) OVER w24 AS prcp_24h_mm,
+    (COALESCE((coco = ANY (ARRAY[14, 15, 16, 21, 22])), false) OR COALESCE(((prcp_mm > (0)::double precision) AND (temp_c <= (1)::double precision)), false)) AS snow_flag,
+    COALESCE((coco = ANY (ARRAY[10, 11, 12, 13, 19, 20])), false) AS freezing_rain_flag,
+    COALESCE(((prcp_mm > (0)::double precision) AND (temp_c > (1)::double precision)), false) AS rain_flag,
+    COALESCE((prcp_mm >= (4)::double precision), false) AS heavy_precip_flag,
+    COALESCE((temp_c >= (32)::double precision), false) AS heat_flag,
+    COALESCE((temp_c <= ('-7'::integer)::double precision), false) AS cold_flag,
+    COALESCE((wspd_kmh >= (40)::double precision), false) AS wind_flag
+   FROM njt.weather_hourly
+  WINDOW w3 AS (PARTITION BY wx_station_code ORDER BY obs_utc RANGE BETWEEN '02:00:00'::interval PRECEDING AND CURRENT ROW), w24 AS (PARTITION BY wx_station_code ORDER BY obs_utc RANGE BETWEEN '23:00:00'::interval PRECEDING AND CURRENT ROW)
+  WITH NO DATA;
+
+
+--
+-- Name: daily_line_summary; Type: MATERIALIZED VIEW; Schema: njt; Owner: -
+--
+
+CREATE MATERIALIZED VIEW njt.daily_line_summary AS
+ WITH per_day AS (
+         SELECT s.service_date,
+            t.line_id,
+            (GROUPING(t.line_id) = 1) AS is_system,
+            count(*) AS stops,
+            count(*) FILTER (WHERE (s.status = 'cancelled'::text)) AS cancelled_stops,
+            round(avg((s.is_late5)::integer), 4) AS late5_share,
+            round(avg((s.is_late10)::integer), 4) AS late10_share,
+            round(avg(s.delay_minutes), 2) AS mean_delay,
+            round((percentile_cont((0.9)::double precision) WITHIN GROUP (ORDER BY ((s.delay_minutes)::double precision)))::numeric, 2) AS p90_delay
+           FROM (njt.stops s
+             JOIN njt.trains t ON (((t.train_run_id = s.train_run_id) AND (t.service_date = s.service_date))))
+          GROUP BY GROUPING SETS ((s.service_date, t.line_id), (s.service_date))
+        ), wx AS (
+         SELECT ((weather_features.obs_utc AT TIME ZONE 'America/New_York'::text))::date AS day,
+            round((sum(weather_features.prcp_mm))::numeric, 1) AS prcp_day_mm,
+            min(weather_features.temp_c) AS tmin_c,
+            max(weather_features.temp_c) AS tmax_c,
+            max(weather_features.wspd_kmh) AS wspd_max_kmh,
+            count(*) FILTER (WHERE weather_features.snow_flag) AS snow_hours,
+            count(*) FILTER (WHERE weather_features.freezing_rain_flag) AS ice_hours,
+            count(*) FILTER (WHERE weather_features.heavy_precip_flag) AS heavy_precip_hours
+           FROM njt.weather_features
+          WHERE (weather_features.wx_station_code = 'KEWR'::text)
+          GROUP BY (((weather_features.obs_utc AT TIME ZONE 'America/New_York'::text))::date)
+        ), games AS (
+         SELECT ((events.start_utc AT TIME ZONE 'America/New_York'::text))::date AS day,
+            count(*) AS n_games
+           FROM njt.events
+          GROUP BY (((events.start_utc AT TIME ZONE 'America/New_York'::text))::date)
+        )
+ SELECT d.service_date,
+    d.line_id,
+    d.is_system,
+    d.stops,
+    d.cancelled_stops,
+    d.late5_share,
+    d.late10_share,
+    d.mean_delay,
+    d.p90_delay,
+    w.prcp_day_mm,
+    w.tmin_c,
+    w.tmax_c,
+    w.wspd_max_kmh,
+    w.snow_hours,
+    w.ice_hours,
+    w.heavy_precip_hours,
+    COALESCE(g.n_games, (0)::bigint) AS n_games,
+    (h.holiday_date IS NOT NULL) AS is_holiday,
+    (EXTRACT(isodow FROM d.service_date) >= (6)::numeric) AS is_weekend
+   FROM (((per_day d
+     LEFT JOIN wx w ON ((w.day = d.service_date)))
+     LEFT JOIN games g ON ((g.day = d.service_date)))
+     LEFT JOIN njt.holidays h ON ((h.holiday_date = d.service_date)))
+  WITH NO DATA;
+
 
 --
 -- Name: etl_log; Type: TABLE; Schema: njt; Owner: -
@@ -96,24 +289,6 @@ CREATE MATERIALIZED VIEW njt.event_hours AS
 
 
 --
--- Name: events; Type: TABLE; Schema: njt; Owner: -
---
-
-CREATE TABLE njt.events (
-    event_id integer NOT NULL,
-    league text NOT NULL,
-    source_game_id text NOT NULL,
-    season text NOT NULL,
-    game_type text NOT NULL,
-    venue_id smallint NOT NULL,
-    home_team text NOT NULL,
-    away_team text NOT NULL,
-    start_utc timestamp with time zone NOT NULL,
-    CONSTRAINT events_league_check CHECK ((league = ANY (ARRAY['NFL'::text, 'NHL'::text, 'NBA'::text])))
-);
-
-
---
 -- Name: events_event_id_seq; Type: SEQUENCE; Schema: njt; Owner: -
 --
 
@@ -131,16 +306,6 @@ CREATE SEQUENCE njt.events_event_id_seq
 --
 
 ALTER SEQUENCE njt.events_event_id_seq OWNED BY njt.events.event_id;
-
-
---
--- Name: holidays; Type: TABLE; Schema: njt; Owner: -
---
-
-CREATE TABLE njt.holidays (
-    holiday_date date NOT NULL,
-    holiday_name text NOT NULL
-);
 
 
 --
@@ -280,109 +445,6 @@ CREATE TABLE njt.stations (
     CONSTRAINT stations_match_method_check CHECK ((match_method = ANY (ARRAY['exact'::text, 'normalized'::text, 'fuzzy'::text, 'manual'::text, 'unmatched'::text]))),
     CONSTRAINT stations_match_score_check CHECK (((match_score >= (0)::double precision) AND (match_score <= (100)::double precision)))
 );
-
-
---
--- Name: stops; Type: TABLE; Schema: njt; Owner: -
---
-
-CREATE TABLE njt.stops (
-    service_date date NOT NULL,
-    train_run_id bigint NOT NULL,
-    stop_sequence smallint NOT NULL,
-    from_station_id integer NOT NULL,
-    to_station_id integer NOT NULL,
-    scheduled_local timestamp without time zone NOT NULL,
-    scheduled_utc timestamp with time zone NOT NULL,
-    sched_hour_utc timestamp with time zone NOT NULL,
-    actual_utc timestamp with time zone,
-    delay_minutes numeric(7,2),
-    status text NOT NULL,
-    dst_flag text,
-    is_late5 boolean GENERATED ALWAYS AS ((delay_minutes >= (5)::numeric)) STORED,
-    is_late10 boolean GENERATED ALWAYS AS ((delay_minutes >= (10)::numeric)) STORED,
-    CONSTRAINT stops_check CHECK (((status = 'cancelled'::text) OR ((actual_utc IS NOT NULL) AND (delay_minutes IS NOT NULL)))),
-    CONSTRAINT stops_check1 CHECK (((scheduled_local >= (service_date)::timestamp without time zone) AND (scheduled_local < ((service_date)::timestamp without time zone + '30:00:00'::interval)))),
-    CONSTRAINT stops_delay_minutes_check CHECK ((delay_minutes >= (0)::numeric)),
-    CONSTRAINT stops_dst_flag_check CHECK ((dst_flag = ANY (ARRAY['ambiguous_first'::text, 'ambiguous_second'::text, 'nonexistent_shifted'::text]))),
-    CONSTRAINT stops_status_check CHECK ((status = ANY (ARRAY['departed'::text, 'estimated'::text, 'cancelled'::text]))),
-    CONSTRAINT stops_stop_sequence_check CHECK ((stop_sequence >= 1))
-)
-PARTITION BY RANGE (service_date);
-
-
---
--- Name: trains; Type: TABLE; Schema: njt; Owner: -
---
-
-CREATE TABLE njt.trains (
-    train_run_id bigint NOT NULL,
-    service_date date NOT NULL,
-    train_id text NOT NULL,
-    line_id smallint NOT NULL,
-    origin_station_id integer NOT NULL,
-    dest_station_id integer NOT NULL,
-    n_stops smallint NOT NULL,
-    first_sched_local timestamp without time zone NOT NULL,
-    CONSTRAINT trains_n_stops_check CHECK ((n_stops >= 1))
-);
-
-
---
--- Name: weather_hourly; Type: TABLE; Schema: njt; Owner: -
---
-
-CREATE TABLE njt.weather_hourly (
-    wx_station_code text NOT NULL,
-    obs_utc timestamp with time zone NOT NULL,
-    temp_c real,
-    rhum_pct real,
-    prcp_mm real,
-    snwd_cm real,
-    wdir_deg real,
-    wspd_kmh real,
-    wpgt_kmh real,
-    pres_hpa real,
-    cldc_okta real,
-    coco smallint,
-    CONSTRAINT weather_hourly_cldc_okta_check CHECK (((cldc_okta >= (0)::double precision) AND (cldc_okta <= (8)::double precision))),
-    CONSTRAINT weather_hourly_coco_check CHECK (((coco >= 1) AND (coco <= 27))),
-    CONSTRAINT weather_hourly_prcp_mm_check CHECK ((prcp_mm >= (0)::double precision)),
-    CONSTRAINT weather_hourly_pres_hpa_check CHECK (((pres_hpa >= (900)::double precision) AND (pres_hpa <= (1100)::double precision))),
-    CONSTRAINT weather_hourly_rhum_pct_check CHECK (((rhum_pct >= (0)::double precision) AND (rhum_pct <= (100)::double precision))),
-    CONSTRAINT weather_hourly_snwd_cm_check CHECK ((snwd_cm >= (0)::double precision)),
-    CONSTRAINT weather_hourly_temp_c_check CHECK (((temp_c >= ('-40'::integer)::double precision) AND (temp_c <= (50)::double precision))),
-    CONSTRAINT weather_hourly_wdir_deg_check CHECK (((wdir_deg >= (0)::double precision) AND (wdir_deg <= (360)::double precision))),
-    CONSTRAINT weather_hourly_wpgt_kmh_check CHECK ((wpgt_kmh >= (0)::double precision)),
-    CONSTRAINT weather_hourly_wspd_kmh_check CHECK ((wspd_kmh >= (0)::double precision))
-);
-
-
---
--- Name: weather_features; Type: MATERIALIZED VIEW; Schema: njt; Owner: -
---
-
-CREATE MATERIALIZED VIEW njt.weather_features AS
- SELECT wx_station_code,
-    obs_utc,
-    temp_c,
-    rhum_pct,
-    prcp_mm,
-    wspd_kmh,
-    wpgt_kmh,
-    coco,
-    sum(prcp_mm) OVER w3 AS prcp_3h_mm,
-    sum(prcp_mm) OVER w24 AS prcp_24h_mm,
-    ((coco = ANY (ARRAY[14, 15, 16, 21, 22])) OR ((prcp_mm > (0)::double precision) AND (temp_c <= (1)::double precision))) AS snow_flag,
-    (coco = ANY (ARRAY[10, 11, 12, 13, 19, 20])) AS freezing_rain_flag,
-    ((prcp_mm > (0)::double precision) AND (temp_c > (1)::double precision)) AS rain_flag,
-    (prcp_mm >= (4)::double precision) AS heavy_precip_flag,
-    (temp_c >= (32)::double precision) AS heat_flag,
-    (temp_c <= ('-7'::integer)::double precision) AS cold_flag,
-    (wspd_kmh >= (40)::double precision) AS wind_flag
-   FROM njt.weather_hourly
-  WINDOW w3 AS (PARTITION BY wx_station_code ORDER BY obs_utc RANGE BETWEEN '02:00:00'::interval PRECEDING AND CURRENT ROW), w24 AS (PARTITION BY wx_station_code ORDER BY obs_utc RANGE BETWEEN '23:00:00'::interval PRECEDING AND CURRENT ROW)
-  WITH NO DATA;
 
 
 --
@@ -1229,6 +1291,30 @@ ALTER SEQUENCE njt.trains_train_run_id_seq OWNED BY njt.trains.train_run_id;
 
 
 --
+-- Name: v_stop_detail; Type: VIEW; Schema: njt; Owner: -
+--
+
+CREATE VIEW njt.v_stop_detail AS
+ SELECT s.service_date,
+    t.train_id,
+    l.line_name,
+    s.stop_sequence,
+    t.n_stops,
+    fs.station_name AS from_station,
+    ts.station_name AS to_station,
+    s.scheduled_local,
+    (s.actual_utc AT TIME ZONE 'America/New_York'::text) AS actual_local,
+    s.delay_minutes,
+    s.status,
+    s.is_late5
+   FROM ((((njt.stops s
+     JOIN njt.trains t ON (((t.train_run_id = s.train_run_id) AND (t.service_date = s.service_date))))
+     JOIN njt.lines l ON ((l.line_id = t.line_id)))
+     JOIN njt.stations fs ON ((fs.station_id = s.from_station_id)))
+     JOIN njt.stations ts ON ((ts.station_id = s.to_station_id)));
+
+
+--
 -- Name: venue_aliases; Type: TABLE; Schema: njt; Owner: -
 --
 
@@ -1527,6 +1613,47 @@ ALTER TABLE ONLY njt.trains ALTER COLUMN train_run_id SET DEFAULT nextval('njt.t
 --
 
 ALTER TABLE ONLY njt.venues ALTER COLUMN venue_id SET DEFAULT nextval('njt.venues_venue_id_seq'::regclass);
+
+
+--
+-- Name: trains trains_pkey; Type: CONSTRAINT; Schema: njt; Owner: -
+--
+
+ALTER TABLE ONLY njt.trains
+    ADD CONSTRAINT trains_pkey PRIMARY KEY (train_run_id);
+
+
+--
+-- Name: train_summary; Type: MATERIALIZED VIEW; Schema: njt; Owner: -
+--
+
+CREATE MATERIALIZED VIEW njt.train_summary AS
+ WITH ranked AS (
+         SELECT s.train_run_id,
+            s.service_date,
+            s.status,
+            s.delay_minutes,
+            row_number() OVER (PARTITION BY s.train_run_id ORDER BY s.stop_sequence DESC) AS from_end
+           FROM njt.stops s
+        )
+ SELECT t.train_run_id,
+    t.service_date,
+    t.line_id,
+    t.train_id,
+    t.n_stops,
+    count(*) AS stops_recorded,
+    count(*) FILTER (WHERE (r.status = 'cancelled'::text)) AS stops_cancelled,
+    count(*) FILTER (WHERE (r.status = 'estimated'::text)) AS stops_estimated,
+    bool_and((r.status = 'cancelled'::text)) AS fully_cancelled,
+    max(r.delay_minutes) AS max_delay,
+    round(avg(r.delay_minutes), 2) AS mean_delay,
+    max(r.delay_minutes) FILTER (WHERE (r.from_end = 1)) AS final_delay,
+    max(r.delay_minutes) FILTER (WHERE (r.from_end = 2)) AS penultimate_delay,
+    bool_or(((r.status <> 'cancelled'::text) AND (r.delay_minutes < (6)::numeric))) FILTER (WHERE (r.from_end = 1)) AS on_time_official
+   FROM (ranked r
+     JOIN njt.trains t ON (((t.train_run_id = r.train_run_id) AND (t.service_date = r.service_date))))
+  GROUP BY t.train_run_id
+  WITH NO DATA;
 
 
 --
@@ -1850,14 +1977,6 @@ ALTER TABLE ONLY njt.stops_2020_05
 
 
 --
--- Name: trains trains_pkey; Type: CONSTRAINT; Schema: njt; Owner: -
---
-
-ALTER TABLE ONLY njt.trains
-    ADD CONSTRAINT trains_pkey PRIMARY KEY (train_run_id);
-
-
---
 -- Name: trains trains_service_date_train_id_key; Type: CONSTRAINT; Schema: njt; Owner: -
 --
 
@@ -1922,45 +2041,17 @@ ALTER TABLE ONLY njt.weather_stations
 
 
 --
+-- Name: daily_line_summary_service_date_line_id_idx; Type: INDEX; Schema: njt; Owner: -
+--
+
+CREATE INDEX daily_line_summary_service_date_line_id_idx ON njt.daily_line_summary USING btree (service_date, line_id);
+
+
+--
 -- Name: event_hours_hour_local_idx; Type: INDEX; Schema: njt; Owner: -
 --
 
 CREATE UNIQUE INDEX event_hours_hour_local_idx ON njt.event_hours USING btree (hour_local);
-
-
---
--- Name: ix_events_venue_time; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX ix_events_venue_time ON njt.events USING btree (venue_id, start_utc);
-
-
---
--- Name: ix_stops_sched_hour; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX ix_stops_sched_hour ON ONLY njt.stops USING btree (sched_hour_utc);
-
-
---
--- Name: ix_stops_station_time; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX ix_stops_station_time ON ONLY njt.stops USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: ix_stops_train; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX ix_stops_train ON ONLY njt.stops USING btree (train_run_id);
-
-
---
--- Name: ix_trains_line_date; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX ix_trains_line_date ON njt.trains USING btree (line_id, service_date);
 
 
 --
@@ -1971,570 +2062,17 @@ CREATE INDEX stop_features_service_date_idx ON njt.stop_features USING btree (se
 
 
 --
--- Name: stops_2018_03_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
+-- Name: train_summary_service_date_line_id_idx; Type: INDEX; Schema: njt; Owner: -
 --
 
-CREATE INDEX stops_2018_03_sched_hour_utc_idx ON njt.stops_2018_03 USING btree (sched_hour_utc);
+CREATE INDEX train_summary_service_date_line_id_idx ON njt.train_summary USING btree (service_date, line_id);
 
 
 --
--- Name: stops_2018_03_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
+-- Name: train_summary_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
 --
 
-CREATE INDEX stops_2018_03_to_station_id_scheduled_local_idx ON njt.stops_2018_03 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_03_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_03_train_run_id_idx ON njt.stops_2018_03 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_04_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_04_sched_hour_utc_idx ON njt.stops_2018_04 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_04_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_04_to_station_id_scheduled_local_idx ON njt.stops_2018_04 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_04_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_04_train_run_id_idx ON njt.stops_2018_04 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_05_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_05_sched_hour_utc_idx ON njt.stops_2018_05 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_05_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_05_to_station_id_scheduled_local_idx ON njt.stops_2018_05 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_05_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_05_train_run_id_idx ON njt.stops_2018_05 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_06_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_06_sched_hour_utc_idx ON njt.stops_2018_06 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_06_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_06_to_station_id_scheduled_local_idx ON njt.stops_2018_06 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_06_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_06_train_run_id_idx ON njt.stops_2018_06 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_07_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_07_sched_hour_utc_idx ON njt.stops_2018_07 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_07_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_07_to_station_id_scheduled_local_idx ON njt.stops_2018_07 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_07_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_07_train_run_id_idx ON njt.stops_2018_07 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_08_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_08_sched_hour_utc_idx ON njt.stops_2018_08 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_08_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_08_to_station_id_scheduled_local_idx ON njt.stops_2018_08 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_08_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_08_train_run_id_idx ON njt.stops_2018_08 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_09_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_09_sched_hour_utc_idx ON njt.stops_2018_09 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_09_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_09_to_station_id_scheduled_local_idx ON njt.stops_2018_09 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_09_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_09_train_run_id_idx ON njt.stops_2018_09 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_10_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_10_sched_hour_utc_idx ON njt.stops_2018_10 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_10_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_10_to_station_id_scheduled_local_idx ON njt.stops_2018_10 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_10_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_10_train_run_id_idx ON njt.stops_2018_10 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_11_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_11_sched_hour_utc_idx ON njt.stops_2018_11 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_11_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_11_to_station_id_scheduled_local_idx ON njt.stops_2018_11 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_11_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_11_train_run_id_idx ON njt.stops_2018_11 USING btree (train_run_id);
-
-
---
--- Name: stops_2018_12_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_12_sched_hour_utc_idx ON njt.stops_2018_12 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2018_12_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_12_to_station_id_scheduled_local_idx ON njt.stops_2018_12 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2018_12_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2018_12_train_run_id_idx ON njt.stops_2018_12 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_01_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_01_sched_hour_utc_idx ON njt.stops_2019_01 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_01_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_01_to_station_id_scheduled_local_idx ON njt.stops_2019_01 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_01_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_01_train_run_id_idx ON njt.stops_2019_01 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_02_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_02_sched_hour_utc_idx ON njt.stops_2019_02 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_02_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_02_to_station_id_scheduled_local_idx ON njt.stops_2019_02 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_02_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_02_train_run_id_idx ON njt.stops_2019_02 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_03_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_03_sched_hour_utc_idx ON njt.stops_2019_03 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_03_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_03_to_station_id_scheduled_local_idx ON njt.stops_2019_03 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_03_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_03_train_run_id_idx ON njt.stops_2019_03 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_04_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_04_sched_hour_utc_idx ON njt.stops_2019_04 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_04_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_04_to_station_id_scheduled_local_idx ON njt.stops_2019_04 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_04_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_04_train_run_id_idx ON njt.stops_2019_04 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_05_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_05_sched_hour_utc_idx ON njt.stops_2019_05 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_05_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_05_to_station_id_scheduled_local_idx ON njt.stops_2019_05 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_05_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_05_train_run_id_idx ON njt.stops_2019_05 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_06_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_06_sched_hour_utc_idx ON njt.stops_2019_06 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_06_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_06_to_station_id_scheduled_local_idx ON njt.stops_2019_06 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_06_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_06_train_run_id_idx ON njt.stops_2019_06 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_07_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_07_sched_hour_utc_idx ON njt.stops_2019_07 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_07_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_07_to_station_id_scheduled_local_idx ON njt.stops_2019_07 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_07_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_07_train_run_id_idx ON njt.stops_2019_07 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_08_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_08_sched_hour_utc_idx ON njt.stops_2019_08 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_08_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_08_to_station_id_scheduled_local_idx ON njt.stops_2019_08 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_08_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_08_train_run_id_idx ON njt.stops_2019_08 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_09_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_09_sched_hour_utc_idx ON njt.stops_2019_09 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_09_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_09_to_station_id_scheduled_local_idx ON njt.stops_2019_09 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_09_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_09_train_run_id_idx ON njt.stops_2019_09 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_10_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_10_sched_hour_utc_idx ON njt.stops_2019_10 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_10_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_10_to_station_id_scheduled_local_idx ON njt.stops_2019_10 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_10_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_10_train_run_id_idx ON njt.stops_2019_10 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_11_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_11_sched_hour_utc_idx ON njt.stops_2019_11 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_11_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_11_to_station_id_scheduled_local_idx ON njt.stops_2019_11 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_11_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_11_train_run_id_idx ON njt.stops_2019_11 USING btree (train_run_id);
-
-
---
--- Name: stops_2019_12_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_12_sched_hour_utc_idx ON njt.stops_2019_12 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2019_12_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_12_to_station_id_scheduled_local_idx ON njt.stops_2019_12 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2019_12_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2019_12_train_run_id_idx ON njt.stops_2019_12 USING btree (train_run_id);
-
-
---
--- Name: stops_2020_01_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_01_sched_hour_utc_idx ON njt.stops_2020_01 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2020_01_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_01_to_station_id_scheduled_local_idx ON njt.stops_2020_01 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2020_01_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_01_train_run_id_idx ON njt.stops_2020_01 USING btree (train_run_id);
-
-
---
--- Name: stops_2020_02_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_02_sched_hour_utc_idx ON njt.stops_2020_02 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2020_02_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_02_to_station_id_scheduled_local_idx ON njt.stops_2020_02 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2020_02_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_02_train_run_id_idx ON njt.stops_2020_02 USING btree (train_run_id);
-
-
---
--- Name: stops_2020_03_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_03_sched_hour_utc_idx ON njt.stops_2020_03 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2020_03_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_03_to_station_id_scheduled_local_idx ON njt.stops_2020_03 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2020_03_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_03_train_run_id_idx ON njt.stops_2020_03 USING btree (train_run_id);
-
-
---
--- Name: stops_2020_04_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_04_sched_hour_utc_idx ON njt.stops_2020_04 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2020_04_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_04_to_station_id_scheduled_local_idx ON njt.stops_2020_04 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2020_04_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_04_train_run_id_idx ON njt.stops_2020_04 USING btree (train_run_id);
-
-
---
--- Name: stops_2020_05_sched_hour_utc_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_05_sched_hour_utc_idx ON njt.stops_2020_05 USING btree (sched_hour_utc);
-
-
---
--- Name: stops_2020_05_to_station_id_scheduled_local_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_05_to_station_id_scheduled_local_idx ON njt.stops_2020_05 USING btree (to_station_id, scheduled_local);
-
-
---
--- Name: stops_2020_05_train_run_id_idx; Type: INDEX; Schema: njt; Owner: -
---
-
-CREATE INDEX stops_2020_05_train_run_id_idx ON njt.stops_2020_05 USING btree (train_run_id);
+CREATE UNIQUE INDEX train_summary_train_run_id_idx ON njt.train_summary USING btree (train_run_id);
 
 
 --
@@ -2552,52 +2090,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_03_pkey;
 
 
 --
--- Name: stops_2018_03_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_03_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_03_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_03_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_03_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_03_train_run_id_idx;
-
-
---
 -- Name: stops_2018_04_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_04_pkey;
-
-
---
--- Name: stops_2018_04_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_04_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_04_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_04_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_04_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_04_train_run_id_idx;
 
 
 --
@@ -2608,52 +2104,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_05_pkey;
 
 
 --
--- Name: stops_2018_05_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_05_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_05_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_05_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_05_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_05_train_run_id_idx;
-
-
---
 -- Name: stops_2018_06_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_06_pkey;
-
-
---
--- Name: stops_2018_06_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_06_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_06_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_06_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_06_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_06_train_run_id_idx;
 
 
 --
@@ -2664,52 +2118,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_07_pkey;
 
 
 --
--- Name: stops_2018_07_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_07_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_07_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_07_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_07_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_07_train_run_id_idx;
-
-
---
 -- Name: stops_2018_08_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_08_pkey;
-
-
---
--- Name: stops_2018_08_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_08_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_08_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_08_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_08_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_08_train_run_id_idx;
 
 
 --
@@ -2720,52 +2132,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_09_pkey;
 
 
 --
--- Name: stops_2018_09_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_09_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_09_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_09_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_09_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_09_train_run_id_idx;
-
-
---
 -- Name: stops_2018_10_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_10_pkey;
-
-
---
--- Name: stops_2018_10_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_10_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_10_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_10_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_10_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_10_train_run_id_idx;
 
 
 --
@@ -2776,52 +2146,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_11_pkey;
 
 
 --
--- Name: stops_2018_11_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_11_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_11_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_11_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_11_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_11_train_run_id_idx;
-
-
---
 -- Name: stops_2018_12_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2018_12_pkey;
-
-
---
--- Name: stops_2018_12_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2018_12_sched_hour_utc_idx;
-
-
---
--- Name: stops_2018_12_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2018_12_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2018_12_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2018_12_train_run_id_idx;
 
 
 --
@@ -2832,52 +2160,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_01_pkey;
 
 
 --
--- Name: stops_2019_01_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_01_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_01_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_01_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_01_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_01_train_run_id_idx;
-
-
---
 -- Name: stops_2019_02_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_02_pkey;
-
-
---
--- Name: stops_2019_02_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_02_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_02_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_02_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_02_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_02_train_run_id_idx;
 
 
 --
@@ -2888,52 +2174,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_03_pkey;
 
 
 --
--- Name: stops_2019_03_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_03_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_03_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_03_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_03_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_03_train_run_id_idx;
-
-
---
 -- Name: stops_2019_04_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_04_pkey;
-
-
---
--- Name: stops_2019_04_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_04_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_04_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_04_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_04_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_04_train_run_id_idx;
 
 
 --
@@ -2944,52 +2188,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_05_pkey;
 
 
 --
--- Name: stops_2019_05_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_05_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_05_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_05_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_05_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_05_train_run_id_idx;
-
-
---
 -- Name: stops_2019_06_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_06_pkey;
-
-
---
--- Name: stops_2019_06_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_06_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_06_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_06_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_06_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_06_train_run_id_idx;
 
 
 --
@@ -3000,52 +2202,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_07_pkey;
 
 
 --
--- Name: stops_2019_07_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_07_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_07_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_07_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_07_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_07_train_run_id_idx;
-
-
---
 -- Name: stops_2019_08_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_08_pkey;
-
-
---
--- Name: stops_2019_08_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_08_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_08_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_08_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_08_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_08_train_run_id_idx;
 
 
 --
@@ -3056,52 +2216,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_09_pkey;
 
 
 --
--- Name: stops_2019_09_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_09_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_09_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_09_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_09_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_09_train_run_id_idx;
-
-
---
 -- Name: stops_2019_10_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_10_pkey;
-
-
---
--- Name: stops_2019_10_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_10_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_10_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_10_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_10_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_10_train_run_id_idx;
 
 
 --
@@ -3112,52 +2230,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_11_pkey;
 
 
 --
--- Name: stops_2019_11_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_11_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_11_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_11_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_11_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_11_train_run_id_idx;
-
-
---
 -- Name: stops_2019_12_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2019_12_pkey;
-
-
---
--- Name: stops_2019_12_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2019_12_sched_hour_utc_idx;
-
-
---
--- Name: stops_2019_12_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2019_12_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2019_12_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2019_12_train_run_id_idx;
 
 
 --
@@ -3168,52 +2244,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2020_01_pkey;
 
 
 --
--- Name: stops_2020_01_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2020_01_sched_hour_utc_idx;
-
-
---
--- Name: stops_2020_01_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2020_01_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2020_01_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2020_01_train_run_id_idx;
-
-
---
 -- Name: stops_2020_02_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2020_02_pkey;
-
-
---
--- Name: stops_2020_02_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2020_02_sched_hour_utc_idx;
-
-
---
--- Name: stops_2020_02_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2020_02_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2020_02_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2020_02_train_run_id_idx;
 
 
 --
@@ -3224,27 +2258,6 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2020_03_pkey;
 
 
 --
--- Name: stops_2020_03_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2020_03_sched_hour_utc_idx;
-
-
---
--- Name: stops_2020_03_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2020_03_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2020_03_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2020_03_train_run_id_idx;
-
-
---
 -- Name: stops_2020_04_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
@@ -3252,52 +2265,10 @@ ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2020_04_pkey;
 
 
 --
--- Name: stops_2020_04_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2020_04_sched_hour_utc_idx;
-
-
---
--- Name: stops_2020_04_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2020_04_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2020_04_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2020_04_train_run_id_idx;
-
-
---
 -- Name: stops_2020_05_pkey; Type: INDEX ATTACH; Schema: njt; Owner: -
 --
 
 ALTER INDEX njt.stops_pkey ATTACH PARTITION njt.stops_2020_05_pkey;
-
-
---
--- Name: stops_2020_05_sched_hour_utc_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_sched_hour ATTACH PARTITION njt.stops_2020_05_sched_hour_utc_idx;
-
-
---
--- Name: stops_2020_05_to_station_id_scheduled_local_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_station_time ATTACH PARTITION njt.stops_2020_05_to_station_id_scheduled_local_idx;
-
-
---
--- Name: stops_2020_05_train_run_id_idx; Type: INDEX ATTACH; Schema: njt; Owner: -
---
-
-ALTER INDEX njt.ix_stops_train ATTACH PARTITION njt.stops_2020_05_train_run_id_idx;
 
 
 --
@@ -3424,5 +2395,5 @@ ALTER TABLE ONLY njt.weather_hourly
 -- PostgreSQL database dump complete
 --
 
-\unrestrict nwaodn7FgfuTkKrlYvSpxp687plHMAip0tSS7ElPQbtkQi9r5kZ3lFw11NNth8v
+\unrestrict qXXJQG1zKlqwbzvMnuH67fzibxp9pSPUHFbcBPqKa55vphyvk2nmeW8i3NZDyUY
 

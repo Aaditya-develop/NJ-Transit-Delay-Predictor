@@ -1,19 +1,19 @@
-HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346..165.356 rows=3 loops=1)
+HashAggregate  (cost=491248.01..491248.05 rows=3 width=44) (actual time=195.698..195.708 rows=3 loops=1)
   Group Key: w.league
   Batches: 1  Memory Usage: 24kB
   Buffers: shared hit=54007
-  ->  Nested Loop  (cost=0.43..425674.75 rows=6460287 width=5) (actual time=121.869..161.560 rows=27358 loops=1)
+  ->  Nested Loop  (cost=0.43..425677.63 rows=6557038 width=5) (actual time=148.726..191.988 rows=27358 loops=1)
         Buffers: shared hit=54007
-        ->  Seq Scan on event_windows w  (cost=0.00..6.28 rows=328 width=24) (actual time=0.012..0.057 rows=328 loops=1)
+        ->  Seq Scan on event_windows w  (cost=0.00..6.28 rows=328 width=24) (actual time=0.013..0.073 rows=328 loops=1)
               Buffers: shared hit=3
-        ->  Memoize  (cost=0.43..1274.11 rows=3895 width=13) (actual time=0.394..0.484 rows=83 loops=328)
+        ->  Memoize  (cost=0.43..1274.12 rows=3895 width=13) (actual time=0.478..0.576 rows=83 loops=328)
               Cache Key: w.win_start_local, w.win_end_local, w.station_id
               Cache Mode: binary
               Hits: 0  Misses: 328  Evictions: 0  Overflows: 0  Memory Usage: 1310kB
               Buffers: shared hit=54004
-              ->  Append  (cost=0.42..1274.10 rows=3895 width=13) (actual time=0.022..0.095 rows=83 loops=328)
+              ->  Append  (cost=0.42..1274.11 rows=3895 width=13) (actual time=0.025..0.106 rows=83 loops=328)
                     Buffers: shared hit=54004
-                    ->  Index Scan using stops_2018_03_to_station_id_scheduled_local_idx on stops_2018_03 s_1  (cost=0.42..52.34 rows=160 width=13) (actual time=0.001..0.005 rows=6 loops=328)
+                    ->  Index Scan using stops_2018_03_to_station_id_scheduled_local_idx on stops_2018_03 s_1  (cost=0.42..52.34 rows=161 width=13) (actual time=0.002..0.006 rows=6 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
@@ -23,7 +23,7 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=1827
-                    ->  Index Scan using stops_2018_05_to_station_id_scheduled_local_idx on stops_2018_05 s_3  (cost=0.42..54.75 rows=170 width=13) (actual time=0.001..0.001 rows=0 loops=328)
+                    ->  Index Scan using stops_2018_05_to_station_id_scheduled_local_idx on stops_2018_05 s_3  (cost=0.42..54.76 rows=169 width=13) (actual time=0.001..0.001 rows=0 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
@@ -39,27 +39,27 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
-                    ->  Index Scan using stops_2018_09_to_station_id_scheduled_local_idx on stops_2018_09 s_7  (cost=0.42..47.97 rows=146 width=13) (actual time=0.001..0.002 rows=2 loops=328)
+                    ->  Index Scan using stops_2018_09_to_station_id_scheduled_local_idx on stops_2018_09 s_7  (cost=0.42..47.96 rows=146 width=13) (actual time=0.001..0.003 rows=2 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=1739
-                    ->  Index Scan using stops_2018_10_to_station_id_scheduled_local_idx on stops_2018_10 s_8  (cost=0.42..49.39 rows=159 width=13) (actual time=0.001..0.005 rows=6 loops=328)
+                    ->  Index Scan using stops_2018_10_to_station_id_scheduled_local_idx on stops_2018_10 s_8  (cost=0.42..49.39 rows=159 width=13) (actual time=0.002..0.006 rows=6 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=3057
-                    ->  Index Scan using stops_2018_11_to_station_id_scheduled_local_idx on stops_2018_11 s_9  (cost=0.42..46.24 rows=148 width=13) (actual time=0.001..0.004 rows=5 loops=328)
+                    ->  Index Scan using stops_2018_11_to_station_id_scheduled_local_idx on stops_2018_11 s_9  (cost=0.42..46.24 rows=148 width=13) (actual time=0.002..0.005 rows=5 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=2774
-                    ->  Index Scan using stops_2018_12_to_station_id_scheduled_local_idx on stops_2018_12 s_10  (cost=0.42..41.43 rows=131 width=13) (actual time=0.001..0.005 rows=6 loops=328)
+                    ->  Index Scan using stops_2018_12_to_station_id_scheduled_local_idx on stops_2018_12 s_10  (cost=0.42..41.43 rows=131 width=13) (actual time=0.002..0.006 rows=6 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=3010
-                    ->  Index Scan using stops_2019_01_to_station_id_scheduled_local_idx on stops_2019_01 s_11  (cost=0.42..45.96 rows=149 width=13) (actual time=0.001..0.004 rows=5 loops=328)
+                    ->  Index Scan using stops_2019_01_to_station_id_scheduled_local_idx on stops_2019_01 s_11  (cost=0.42..45.96 rows=149 width=13) (actual time=0.001..0.005 rows=5 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
@@ -69,12 +69,12 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=3285
-                    ->  Index Scan using stops_2019_03_to_station_id_scheduled_local_idx on stops_2019_03 s_13  (cost=0.42..46.81 rows=152 width=13) (actual time=0.001..0.004 rows=5 loops=328)
+                    ->  Index Scan using stops_2019_03_to_station_id_scheduled_local_idx on stops_2019_03 s_13  (cost=0.42..46.82 rows=152 width=13) (actual time=0.001..0.005 rows=5 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=2722
-                    ->  Index Scan using stops_2019_04_to_station_id_scheduled_local_idx on stops_2019_04 s_14  (cost=0.42..46.70 rows=150 width=13) (actual time=0.001..0.002 rows=2 loops=328)
+                    ->  Index Scan using stops_2019_04_to_station_id_scheduled_local_idx on stops_2019_04 s_14  (cost=0.42..46.71 rows=150 width=13) (actual time=0.001..0.002 rows=2 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
@@ -87,15 +87,15 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
-                    ->  Index Scan using stops_2019_07_to_station_id_scheduled_local_idx on stops_2019_07 s_17  (cost=0.42..46.85 rows=142 width=13) (actual time=0.001..0.001 rows=0 loops=328)
+                    ->  Index Scan using stops_2019_07_to_station_id_scheduled_local_idx on stops_2019_07 s_17  (cost=0.42..46.84 rows=142 width=13) (actual time=0.001..0.001 rows=0 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
-                    ->  Index Scan using stops_2019_08_to_station_id_scheduled_local_idx on stops_2019_08 s_18  (cost=0.42..46.24 rows=142 width=13) (actual time=0.001..0.001 rows=0 loops=328)
+                    ->  Index Scan using stops_2019_08_to_station_id_scheduled_local_idx on stops_2019_08 s_18  (cost=0.42..46.25 rows=142 width=13) (actual time=0.001..0.001 rows=0 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
-                    ->  Index Scan using stops_2019_09_to_station_id_scheduled_local_idx on stops_2019_09 s_19  (cost=0.42..45.46 rows=139 width=13) (actual time=0.001..0.003 rows=3 loops=328)
+                    ->  Index Scan using stops_2019_09_to_station_id_scheduled_local_idx on stops_2019_09 s_19  (cost=0.42..45.45 rows=139 width=13) (actual time=0.001..0.003 rows=3 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
@@ -105,17 +105,17 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=2784
-                    ->  Index Scan using stops_2019_11_to_station_id_scheduled_local_idx on stops_2019_11 s_21  (cost=0.42..47.17 rows=145 width=13) (actual time=0.001..0.006 rows=7 loops=328)
+                    ->  Index Scan using stops_2019_11_to_station_id_scheduled_local_idx on stops_2019_11 s_21  (cost=0.42..47.16 rows=145 width=13) (actual time=0.002..0.007 rows=7 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=3327
-                    ->  Index Scan using stops_2019_12_to_station_id_scheduled_local_idx on stops_2019_12 s_22  (cost=0.42..48.53 rows=149 width=13) (actual time=0.001..0.005 rows=7 loops=328)
+                    ->  Index Scan using stops_2019_12_to_station_id_scheduled_local_idx on stops_2019_12 s_22  (cost=0.42..48.53 rows=149 width=13) (actual time=0.002..0.007 rows=7 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
                           Buffers: shared hit=3255
-                    ->  Index Scan using stops_2020_01_to_station_id_scheduled_local_idx on stops_2020_01 s_23  (cost=0.42..48.89 rows=151 width=13) (actual time=0.001..0.004 rows=5 loops=328)
+                    ->  Index Scan using stops_2020_01_to_station_id_scheduled_local_idx on stops_2020_01 s_23  (cost=0.42..48.89 rows=151 width=13) (actual time=0.002..0.006 rows=5 loops=328)
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Rows Removed by Filter: 0
@@ -138,9 +138,9 @@ HashAggregate  (cost=490277.62..490277.66 rows=3 width=44) (actual time=165.346.
                           Index Cond: ((to_station_id = w.station_id) AND (scheduled_local >= w.win_start_local) AND (scheduled_local <= w.win_end_local))
                           Filter: (status <> 'cancelled'::text)
                           Buffers: shared hit=984
-Planning Time: 1.948 ms
+Planning Time: 2.028 ms
 JIT:
   Functions: 255
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 11.438 ms, Inlining 0.000 ms, Optimization 7.251 ms, Emission 114.456 ms, Total 133.146 ms
-Execution Time: 177.183 ms
+  Timing: Generation 12.768 ms, Inlining 0.000 ms, Optimization 10.722 ms, Emission 137.913 ms, Total 161.403 ms
+Execution Time: 209.019 ms
