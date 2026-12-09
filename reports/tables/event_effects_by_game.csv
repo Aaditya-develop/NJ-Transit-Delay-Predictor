@@ -1,0 +1,6 @@
+group,games,game_late_pct,control_late_pct,diff_pts,ci_low,ci_high,wilcoxon_p,games_worse
+NBA at New York Penn,80,16.6479,16.8934,-0.2455,-2.748,2.1058,0.9901,38
+NHL at New York Penn,86,19.7717,19.5813,0.1904,-2.8445,3.3509,0.988,43
+NHL at Newark Penn,87,27.4527,25.9127,1.54,-1.5204,5.0276,0.8126,41
+NFL at Secaucus Lower,24,32.1973,26.6445,5.5528,-3.4913,13.8639,0.114,17
+NFL at Secaucus Upper,24,48.6894,42.5567,6.1327,-0.744,12.5304,0.0636,15

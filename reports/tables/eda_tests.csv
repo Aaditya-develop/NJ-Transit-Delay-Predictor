@@ -1,0 +1,6 @@
+test,n,statistic,p_value,effect
+Spearman: daily precipitation vs daily late share (weekdays),497,0.12129470791363377,0.006783769484827393,
+Spearman: daily minimum temperature vs daily late share (weekdays),497,0.008428650369444563,0.8513201504413935,
+"Mann-Whitney: weekdays with 2+ snow hours (n=26) vs others, daily late share",497,6914.0,0.26748556507094245,median 28.5% vs 26.6%
+"Mann-Whitney: weekend days with a game (n=84) vs without, daily late share",209,5319.5,0.8721194769232845,median 27.7% vs 28.2%
+Chi-square: line vs late (stop level),5245278,56908.13734397938,0.0,Cramer's V = 0.104
