@@ -1,0 +1,51 @@
+model,bin,mean_predicted,observed
+Baseline|-,1,0.1028,0.1174
+Baseline|-,2,0.1679,0.1743
+Baseline|-,3,0.2021,0.2057
+Baseline|-,4,0.2278,0.2396
+Baseline|-,5,0.2579,0.2701
+Baseline|-,6,0.2953,0.2971
+Baseline|-,7,0.3114,0.3264
+Baseline|-,8,0.3269,0.3042
+Baseline|-,9,0.3595,0.333
+Baseline|-,10,0.426,0.4519
+Logistic regression|S+W+E,1,0.089,0.0836
+Logistic regression|S+W+E,2,0.1631,0.1534
+Logistic regression|S+W+E,3,0.215,0.1978
+Logistic regression|S+W+E,4,0.2578,0.2242
+Logistic regression|S+W+E,5,0.2975,0.2545
+Logistic regression|S+W+E,6,0.3359,0.2793
+Logistic regression|S+W+E,7,0.3761,0.3042
+Logistic regression|S+W+E,8,0.4232,0.3413
+Logistic regression|S+W+E,9,0.4808,0.3873
+Logistic regression|S+W+E,10,0.5865,0.4944
+Random forest|S+W+E,1,0.0433,0.0522
+Random forest|S+W+E,2,0.114,0.1065
+Random forest|S+W+E,3,0.1701,0.1472
+Random forest|S+W+E,4,0.2207,0.1754
+Random forest|S+W+E,5,0.2707,0.2223
+Random forest|S+W+E,6,0.323,0.2749
+Random forest|S+W+E,7,0.3782,0.3294
+Random forest|S+W+E,8,0.4385,0.3782
+Random forest|S+W+E,9,0.5153,0.4479
+Random forest|S+W+E,10,0.6649,0.5857
+XGBoost|S+W+E,1,0.0357,0.0474
+XGBoost|S+W+E,2,0.1,0.101
+XGBoost|S+W+E,3,0.1501,0.1392
+XGBoost|S+W+E,4,0.1988,0.1771
+XGBoost|S+W+E,5,0.2509,0.218
+XGBoost|S+W+E,6,0.3085,0.2722
+XGBoost|S+W+E,7,0.3746,0.3229
+XGBoost|S+W+E,8,0.4547,0.3887
+XGBoost|S+W+E,9,0.5625,0.4713
+XGBoost|S+W+E,10,0.74,0.5819
+XGBoost|S+W+E+L,1,0.0024,0.0081
+XGBoost|S+W+E+L,2,0.0072,0.0121
+XGBoost|S+W+E+L,3,0.0146,0.0195
+XGBoost|S+W+E+L,4,0.027,0.0328
+XGBoost|S+W+E+L,5,0.05,0.0553
+XGBoost|S+W+E+L,6,0.0971,0.0937
+XGBoost|S+W+E+L,7,0.2089,0.1774
+XGBoost|S+W+E+L,8,0.5271,0.4551
+XGBoost|S+W+E+L,9,0.9149,0.8748
+XGBoost|S+W+E+L,10,0.9968,0.991

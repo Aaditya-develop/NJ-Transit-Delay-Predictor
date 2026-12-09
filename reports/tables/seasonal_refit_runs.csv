@@ -1,0 +1,7 @@
+setup,stage,seed,trees,test_auc,test_pr_auc
+train+valid refit,S,210,178,0.7597,0.55243
+train+valid refit,S+W,210,198,0.74853,0.51965
+train+valid refit,S,211,178,0.76041,0.55368
+train+valid refit,S+W,211,198,0.74792,0.5168
+train+valid refit,S,212,178,0.76219,0.55612
+train+valid refit,S+W,212,198,0.75013,0.52209

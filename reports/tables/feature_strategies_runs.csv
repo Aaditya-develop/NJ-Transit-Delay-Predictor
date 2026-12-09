@@ -1,0 +1,49 @@
+model,features,seed,n_features,valid_auc,test_auc,test_pr_auc,trees
+XGBoost,S (schedule only),210,13,0.76175,0.7392,0.51432,148.0
+Logistic regression,S (schedule only),210,13,0.68153,0.66139,0.4079,
+XGBoost,S + raw weather,210,17,0.75796,0.72779,0.48586,167.0
+Logistic regression,S + raw weather,210,17,0.68272,0.66127,0.40868,
+XGBoost,S + raw + rolling precipitation,210,19,0.75733,0.72735,0.48829,185.0
+Logistic regression,S + raw + rolling precipitation,210,19,0.68288,0.66151,0.40942,
+XGBoost,S + condition flags only,210,20,0.76405,0.73811,0.51226,170.0
+Logistic regression,S + condition flags only,210,20,0.68378,0.66151,0.40886,
+XGBoost,S + all weather (S+W),210,26,0.75813,0.72759,0.4833,168.0
+Logistic regression,S + all weather (S+W),210,26,0.68371,0.6614,0.40888,
+XGBoost,S + event at the stop's station,210,14,0.76145,0.74003,0.51598,220.0
+Logistic regression,S + event at the stop's station,210,14,0.68152,0.66132,0.40779,
+XGBoost,"S + events anywhere (count, league)",210,17,0.76216,0.73881,0.51273,176.0
+Logistic regression,"S + events anywhere (count, league)",210,17,0.68199,0.66062,0.40622,
+XGBoost,S + all weather + all events (S+W+E),210,31,0.75873,0.72745,0.48528,141.0
+Logistic regression,S + all weather + all events (S+W+E),210,31,0.68426,0.66045,0.40739,
+XGBoost,S (schedule only),211,13,0.7611,0.74013,0.51631,177.0
+Logistic regression,S (schedule only),211,13,0.68237,0.66197,0.4088,
+XGBoost,S + raw weather,211,17,0.75857,0.72955,0.49211,227.0
+Logistic regression,S + raw weather,211,17,0.6834,0.66198,0.40962,
+XGBoost,S + raw + rolling precipitation,211,19,0.75912,0.72855,0.4876,178.0
+Logistic regression,S + raw + rolling precipitation,211,19,0.68345,0.66203,0.41043,
+XGBoost,S + condition flags only,211,20,0.76428,0.7409,0.51853,245.0
+Logistic regression,S + condition flags only,211,20,0.68451,0.6622,0.41011,
+XGBoost,S + all weather (S+W),211,26,0.75799,0.72781,0.48658,147.0
+Logistic regression,S + all weather (S+W),211,26,0.68446,0.66191,0.41011,
+XGBoost,S + event at the stop's station,211,14,0.76196,0.74102,0.51846,218.0
+Logistic regression,S + event at the stop's station,211,14,0.68222,0.66188,0.40861,
+XGBoost,"S + events anywhere (count, league)",211,17,0.76236,0.73983,0.51513,237.0
+Logistic regression,"S + events anywhere (count, league)",211,17,0.68266,0.66147,0.40772,
+XGBoost,S + all weather + all events (S+W+E),211,31,0.75858,0.7279,0.48773,162.0
+Logistic regression,S + all weather + all events (S+W+E),211,31,0.68491,0.66134,0.40899,
+XGBoost,S (schedule only),212,13,0.76263,0.74061,0.51931,183.0
+Logistic regression,S (schedule only),212,13,0.68115,0.66181,0.40891,
+XGBoost,S + raw weather,212,17,0.75877,0.73009,0.49179,242.0
+Logistic regression,S + raw weather,212,17,0.6824,0.66186,0.40976,
+XGBoost,S + raw + rolling precipitation,212,19,0.75713,0.72929,0.48933,206.0
+Logistic regression,S + raw + rolling precipitation,212,19,0.68259,0.66199,0.41052,
+XGBoost,S + condition flags only,212,20,0.76424,0.74192,0.51972,259.0
+Logistic regression,S + condition flags only,212,20,0.68326,0.66179,0.40937,
+XGBoost,S + all weather (S+W),212,26,0.75807,0.72869,0.48897,147.0
+Logistic regression,S + all weather (S+W),212,26,0.68337,0.66193,0.4099,
+XGBoost,S + event at the stop's station,212,14,0.7616,0.74255,0.52148,242.0
+Logistic regression,S + event at the stop's station,212,14,0.68107,0.66183,0.40874,
+XGBoost,"S + events anywhere (count, league)",212,17,0.76248,0.74021,0.51758,174.0
+Logistic regression,"S + events anywhere (count, league)",212,17,0.68166,0.66091,0.40664,
+XGBoost,S + all weather + all events (S+W+E),212,31,0.75809,0.72993,0.49216,204.0
+Logistic regression,S + all weather + all events (S+W+E),212,31,0.68389,0.66109,0.40812,

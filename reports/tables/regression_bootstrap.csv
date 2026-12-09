@@ -1,0 +1,7 @@
+model,from,to,delta_mae,ci_low,ci_high
+Ridge,S,S+W,-0.0387,-0.0683,-0.0098
+Ridge,S+W,S+W+E,-0.0,-0.0074,0.0081
+Ridge,S+W+E,S+W+E+L,-2.3856,-2.5011,-2.271
+XGBoost,S,S+W,0.0708,0.0236,0.1244
+XGBoost,S+W,S+W+E,0.0123,-0.0001,0.0264
+XGBoost,S+W+E,S+W+E+L,-1.968,-2.0903,-1.8435

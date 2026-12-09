@@ -1,0 +1,3 @@
+weather_day,days,mean_abs_error_pts,mean_signed_error_pts
+False,103,6.847,-4.992
+True,18,8.438,-7.005
