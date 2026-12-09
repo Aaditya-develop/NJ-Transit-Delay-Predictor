@@ -1,0 +1,25 @@
+log_id,step,rows_in,rows_out,rows_removed,note
+1,copy_raw_monthly,,6346414.0,,27 files
+2,copy_invalid_trains,,25383.0,,
+3,keep_nj_transit_only,6346414.0,6034515.0,311899.0,"removed 311,899 Amtrak rows"
+4,drop_unscheduled_rows,6034515.0,5761584.0,272931.0,missing stop_sequence or scheduled time
+5,drop_duplicates,5761584.0,5761503.0,81.0,exact duplicates=0; same train/date/stop kept once=81
+6,drop_scraper_flagged_invalid_trains,5761503.0,5761383.0,120.0,train/date pairs listed in invalid_trains files
+7,drop_schedule_outside_service_day,5761383.0,5761383.0,0.0,scheduled time not within 30h of service date
+8,drop_impossible_values,5761383.0,5750868.0,10515.0,"delay > 360 min, negative, missing, or actual > 30 min before schedule"
+9,null_actual_for_cancelled,5750868.0,5750868.0,0.0,"79,934 cancelled stops kept with NULL actual time"
+10,build_lines,11.0,11.0,0.0,
+11,build_stations,167.0,167.0,0.0,"2 names without an id got synthetic ids: Monmouth Park, Secaucus Concourse"
+12,build_trains,,443784.0,,one row per train per service date
+13,build_stops,5750868.0,5750868.0,0.0,"DST resolved, delay recomputed in UTC"
+14,check_recomputed_delay,,,,rows where UTC delay differs from scraped delay by >1 min: 78; rows touched by DST handling: 146
+15,build_holidays,,40.0,,US federal + NJ state holidays (python-holidays)
+16,load_weather_KEWR,19848.0,19848.0,0.0,"meteostat id 72502; 100.0% of hours present; missing share: temp 0.0%, prcp 10.0%, coco 10.9% (incl. 126 invalid code 0 set to NULL), snow depth 100.0%"
+17,load_weather_KTTN,19843.0,19843.0,0.0,"meteostat id KTTN0; 100.0% of hours present; missing share: temp 0.0%, prcp 6.8%, coco 97.2% (incl. 0 invalid code 0 set to NULL), snow depth 100.0%"
+18,match_stations,167.0,167.0,0.0,exact=141; fuzzy=15; normalized=6; manual=5
+19,load_venues,,3.0,,4 venue-station links
+20,load_events_NFL,,32.0,,home games in the study window
+21,load_events_NHL,,179.0,,home games in the study window
+22,load_events_NBA,,85.0,,home games in the study window
+23,build_event_windows,,328.0,,"window = start - 3.0h .. start + 4.5h, per mapped station"
+24,load_official_monthly,1055.0,1055.0,0.0,9 scopes; 27 system months in study window

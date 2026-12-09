@@ -179,7 +179,8 @@ def build_trains(conn):
           USING (service_date, train_id)
         JOIN (SELECT service_date, train_id, count(*) AS n_stops, min(scheduled_local) AS first_sched
               FROM njt.clean_stops GROUP BY 1, 2) a USING (service_date, train_id)
-        JOIN njt.lines l ON l.raw_name = f.line_raw;""")
+        JOIN njt.lines l ON l.raw_name = f.line_raw
+        ORDER BY f.service_date, f.train_id;     -- fixed order, so train_run_id is the same on every rebuild""")
     log_step(conn, "build_trains", None, count(conn, "njt.trains"), "one row per train per service date")
 
 

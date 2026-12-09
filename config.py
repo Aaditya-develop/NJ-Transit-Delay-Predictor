@@ -1,9 +1,16 @@
-"""Shared settings for the pipeline. Override the database with the NJT_DB_URL env var."""
+"""Shared settings for the pipeline.
+
+Database connection: set the NJT_DB_URL environment variable, e.g.
+    export NJT_DB_URL="postgresql://<your_user>@localhost:5432/njtransit"
+Passwords are never stored in the code: use PGPASSWORD or a ~/.pgpass file
+(libpq reads both). Without NJT_DB_URL the default below connects to a local
+server as your operating-system user.
+"""
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DB_URL = os.environ.get("NJT_DB_URL", "postgresql://claude:njt@localhost:5432/njtransit")
+DB_URL = os.environ.get("NJT_DB_URL", "postgresql://localhost:5432/njtransit")
 
 RAW = ROOT / "data" / "raw"
 RAW_NJT = RAW / "njt"              # Kaggle monthly CSVs + invalid_trains files

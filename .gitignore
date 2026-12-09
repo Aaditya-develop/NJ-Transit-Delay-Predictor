@@ -5,4 +5,6 @@ __pycache__/
 .env
 external_data/
 external_data.zip
+data/processed/
+logs/
 .DS_Store

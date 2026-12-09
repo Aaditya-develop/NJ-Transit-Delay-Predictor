@@ -71,10 +71,15 @@ def timer(label):
     print(f"  {label}: {time.time() - t:.1f}s")
 
 
-def copy_query_df(conn, sql, dtype=None):
-    """Fast export of a large query result: COPY (query) TO STDOUT, read with pandas."""
-    buf = io.StringIO()
-    with conn.cursor() as cur:
-        cur.copy_expert(f"COPY ({sql}) TO STDOUT WITH (FORMAT csv, HEADER true)", buf)
-    buf.seek(0)
-    return pd.read_csv(buf, dtype=dtype, true_values=["t"], false_values=["f"])
+def copy_query_df(conn, sql):
+    """Fast, memory-light export of a large query result: COPY (query) TO a temporary CSV
+    file on disk, then parse it with Arrow. Postgres booleans arrive as 't' / 'f'."""
+    import tempfile
+    import pyarrow.csv as pacsv
+    with tempfile.NamedTemporaryFile(suffix=".csv") as tmp:
+        with conn.cursor() as cur:
+            cur.copy_expert(f"COPY ({sql}) TO STDOUT WITH (FORMAT csv, HEADER true)", tmp)
+        tmp.flush()
+        table = pacsv.read_csv(tmp.name, convert_options=pacsv.ConvertOptions(
+            true_values=["t"], false_values=["f"], strings_can_be_null=True))
+    return table.to_pandas()

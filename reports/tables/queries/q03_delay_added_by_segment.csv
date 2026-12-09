@@ -1,0 +1,21 @@
+from_station,to_station,traversals,mean_minutes_added,pct_adding_2plus_min,mean_delay_on_arrival
+Long Branch,Elberon,9142,4.38,73.5,5.32
+Port Jervis,Otisville,7057,3.97,80.9,4.16
+New York Penn Station,Newark Broad Street,6487,3.49,73.6,4.91
+Secaucus Lower Lvl,Ramsey Route 17,2691,2.7,51.5,5.2
+Berkeley Heights,Gillette,11659,2.55,74.8,6.61
+Absecon,Egg Harbor City,4958,2.42,37.7,13.77
+Lyons,Basking Ridge,11504,2.25,64.9,7.16
+Hoboken,Newark Broad Street,23893,2.24,47.7,4.53
+Newark Penn Station,Union,12009,2.19,40.3,3.94
+Newark Penn Station,Secaucus Upper Lvl,56118,2.1,40.4,5.95
+Long Branch,Little Silver,16127,2.06,42.4,3.0
+Harriman,Tuxedo,7375,2.01,23.9,7.19
+Hackettstown,Mount Olive,3476,1.93,42.4,2.16
+Watsessing Avenue,Newark Broad Street,12942,1.92,34.9,4.97
+New York Penn Station,Secaucus Upper Lvl,75996,1.85,55.4,4.14
+Cherry Hill,Lindenwold,4501,1.82,29.1,12.07
+Secaucus Lower Lvl,Rutherford,12048,1.81,29.3,4.9
+Dover,Denville,24734,1.81,37.7,3.21
+Atco,Lindenwold,4409,1.75,34.4,16.62
+Lincoln Park,Mountain View,2494,1.69,39.9,4.0
