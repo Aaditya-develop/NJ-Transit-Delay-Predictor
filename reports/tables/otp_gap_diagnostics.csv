@@ -1,0 +1,10 @@
+,value
+trains,378443.0
+final_stop_estimated_share,0.994902799100525
+otp_final_stop,0.8145797385603645
+otp_penultimate_stop,0.6955403405866661
+otp_either_last_two,0.8362846730589572
+otp_final_under_10,0.9035204773241942
+mean_final_minus_penultimate,-1.9086704550878515
+share_recovering_on_last_leg,0.8085857326962139
+official_otp_same_months,0.9060340658235607

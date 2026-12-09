@@ -1,0 +1,11 @@
+model,stage,mae,rmse,mae_late_stops,mean_error_late_stops,alpha,trees
+Baseline (line x hour median),-,3.3689,7.6896,8.6276,-8.6275,,
+Constant (training mean),-,3.7253,7.5862,7.3925,-7.3925,,
+Ridge regression,S,3.8113,7.3615,6.3047,-6.0406,100.0,
+XGBoost (absolute error),S,3.0942,7.3305,6.9785,-6.565,,178.0
+Ridge regression,S+W,3.7727,7.363,6.4058,-6.1205,100.0,
+XGBoost (absolute error),S+W,3.165,7.37,7.0417,-6.6378,,211.0
+Ridge regression,S+W+E,3.7726,7.3691,6.421,-6.1412,100.0,
+XGBoost (absolute error),S+W+E,3.1773,7.3638,6.9987,-6.546,,291.0
+Ridge regression,S+W+E+L,1.387,2.974,2.2005,-1.3158,100.0,
+XGBoost (absolute error),S+W+E+L,1.2093,3.207,2.397,-1.522,,414.0

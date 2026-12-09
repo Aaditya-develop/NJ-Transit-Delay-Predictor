@@ -1,0 +1,6 @@
+query,before,after,speedup_x
+Q1 station + time window (one week at Newark Penn),440.8,1.0,440.8
+"Q2a line + date range, joined on train id only (Northeast Corridor, January 2019)",1034.6,1056.4,1.0
+"Q2b same query, partition key in the join so PostgreSQL can skip 26 of 27 partitions",35.6,50.4,0.7
+"Q3 stop-weather join (New York Penn, January 2019, late rate by precipitation)",464.6,15.9,29.2
+Q4 event-window join (stops at venue stations from 3h before to 4.5h after each game),6304.3,203.1,31.0

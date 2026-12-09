@@ -1,0 +1,11 @@
+,value
+months_compared,27.0
+median_coverage_pct_(scraped_operated/official_total),90.4
+min_coverage_pct,80.7
+max_coverage_pct,95.1
+mean_scraped_otp_pct,81.4
+mean_official_otp_pct,90.6
+mean_abs_otp_gap_pts,9.23
+corr_scraped_vs_official_otp,0.784
+scraped_fully_cancelled_total,4542.0
+official_cancelled_total,8365.0

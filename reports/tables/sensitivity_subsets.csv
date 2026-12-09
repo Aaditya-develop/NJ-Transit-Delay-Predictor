@@ -1,0 +1,14 @@
+model,All test stops,Without Atlantic City Line,Without estimated rows (final stops),Without first stop of each trip (no previous-stop delay)
+Baseline|-,0.6274,0.6185,0.6298,0.6242
+Logistic regression|S,0.6626,0.6626,0.6615,0.6453
+Logistic regression|S+W,0.6629,0.6631,0.6616,0.6457
+Logistic regression|S+W+E,0.6619,0.6623,0.6607,0.6447
+Logistic regression|S+W+E+L,0.9291,0.9263,0.9281,0.9353
+Random forest|S,0.736,0.7396,0.7346,0.7235
+Random forest|S+W,0.7271,0.7315,0.7256,0.714
+Random forest|S+W+E,0.7267,0.7312,0.7252,0.7135
+Random forest|S+W+E+L,0.9432,0.9425,0.9416,0.9483
+XGBoost|S,0.7473,0.7493,0.7464,0.7356
+XGBoost|S+W,0.7349,0.7378,0.7333,0.7225
+XGBoost|S+W+E,0.7338,0.7363,0.732,0.7213
+XGBoost|S+W+E+L,0.9469,0.9458,0.9449,0.9515

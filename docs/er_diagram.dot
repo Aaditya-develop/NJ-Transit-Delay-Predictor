@@ -1,0 +1,53 @@
+digraph ER {
+  graph [rankdir=TB, nodesep=0.18, ranksep=0.35, fontname="Helvetica", bgcolor="white", pad=0.15];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=13];
+  edge  [fontname="Helvetica", fontsize=9, color="#666666", arrowhead=crow, arrowtail=tee, dir=both, penwidth=1.1];
+
+  lines [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#257de0"><font color="white"><b>lines</b> (11)</font></td></tr>
+    <tr><td align="left">PK line_id</td></tr><tr><td align="left">line_name, official_code</td></tr></table>>];
+  stations [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#257de0"><font color="white"><b>stations</b> (167)</font></td></tr>
+    <tr><td align="left">PK station_id</td></tr><tr><td align="left">station_name, lat, lon</td></tr>
+    <tr><td align="left">match_method, match_score</td></tr><tr><td align="left">FK wx_station_code</td></tr></table>>];
+  trains [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#257de0"><font color="white"><b>trains</b> (443,784)</font></td></tr>
+    <tr><td align="left">PK train_run_id</td></tr><tr><td align="left">UNIQUE (service_date, train_id)</td></tr>
+    <tr><td align="left">FK line_id, origin / dest station</td></tr><tr><td align="left">n_stops, first_sched_local</td></tr></table>>];
+  stops [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#f47230"><font color="white"><b>stops</b> (5,750,868; 27 partitions)</font></td></tr>
+    <tr><td align="left">PK service_date, train_run_id, stop_sequence</td></tr>
+    <tr><td align="left">FK train_run_id, from / to station</td></tr>
+    <tr><td align="left">scheduled_local, scheduled_utc, actual_utc</td></tr>
+    <tr><td align="left">delay_minutes, status, dst_flag</td></tr>
+    <tr><td align="left">is_late5, is_late10 (generated)</td></tr></table>>];
+  aliases [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#8a96a3"><font color="white"><b>station_aliases</b> (191)</font></td></tr>
+    <tr><td align="left">PK alias, FK station_id</td></tr></table>>];
+  wxs [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#00b894"><font color="white"><b>weather_stations</b> (2)</font></td></tr>
+    <tr><td align="left">PK wx_station_code</td></tr><tr><td align="left">meteostat_id, lat, lon</td></tr></table>>];
+  wxh [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#00b894"><font color="white"><b>weather_hourly</b> (39,691)</font></td></tr>
+    <tr><td align="left">PK wx_station_code, obs_utc</td></tr><tr><td align="left">temp, prcp, wind, coco</td></tr></table>>];
+  venues [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#6a4ce2"><font color="white"><b>venues</b> (3)</font></td></tr>
+    <tr><td align="left">PK venue_id, venue_name</td></tr></table>>];
+  vaa [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#8a96a3"><font color="white"><b>venue_aliases</b> (3)</font></td></tr>
+    <tr><td align="left">PK alias, FK venue_id</td></tr></table>>];
+  vsm [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#6a4ce2"><font color="white"><b>venue_station_map</b> (4)</font></td></tr>
+    <tr><td align="left">PK/FK venue_id, station_id</td></tr><tr><td align="left">role (primary / transfer)</td></tr></table>>];
+  events [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#6a4ce2"><font color="white"><b>events</b> (296)</font></td></tr>
+    <tr><td align="left">PK event_id; UNIQUE (league, game_id)</td></tr><tr><td align="left">FK venue_id, start_utc</td></tr></table>>];
+  ew [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#9aa5b1">
+    <tr><td bgcolor="#6a4ce2"><font color="white"><b>event_windows</b> (328)</font></td></tr>
+    <tr><td align="left">PK/FK event_id, station_id</td></tr><tr><td align="left">win_start_local, win_end_local</td></tr></table>>];
+
+  lines -> trains; stations -> trains [label="origin / dest"]; trains -> stops; stations -> stops [label="from / to"];
+  stations -> aliases; wxs -> stations [label="nearest airport"]; wxs -> wxh;
+  venues -> events; venues -> vaa; venues -> vsm; stations -> vsm; events -> ew; stations -> ew;
+  {rank=same; lines; wxs; venues}
+}

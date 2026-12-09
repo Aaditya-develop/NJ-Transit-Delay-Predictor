@@ -1,0 +1,8 @@
+model,comparison,from,to,delta_auc,ci_low,ci_high,meets_0.01_rule
+Logistic regression,add weather,S,S+W,0.0004,-0.0015,0.0019,True
+Logistic regression,add events,S+W,S+W+E,-0.0006,-0.0015,0.0004,True
+Logistic regression,weather + events,S,S+W+E,-0.0002,-0.0025,0.002,True
+XGBoost,add weather,S,S+W,-0.0092,-0.0148,-0.0035,False
+XGBoost,add events,S+W,S+W+E,0.0001,-0.0015,0.0018,True
+XGBoost,weather + events,S,S+W+E,-0.0091,-0.0158,-0.0021,False
+XGBoost,add previous-stop delay,S+W+E,S+W+E+L,0.2106,0.2029,0.2182,False

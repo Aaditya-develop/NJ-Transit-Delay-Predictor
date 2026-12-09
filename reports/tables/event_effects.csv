@@ -1,0 +1,5 @@
+league,event_stops,late_rate_event,late_rate_no_event,raw_diff_pts,matched_diff_pts,matched_event_stops
+NFL,3174,0.4121,0.2413,17.081,16.6933,3174
+NHL,15887,0.2354,0.2413,-0.5875,0.9598,15887
+NBA,7319,0.1768,0.2413,-6.4488,-0.1579,7319
+any,26369,0.2404,0.2413,-0.0854,2.5446,26369

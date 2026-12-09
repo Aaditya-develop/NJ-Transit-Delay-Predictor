@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "train": 3530753,
+    "valid": 848889,
+    "test": 865636,
+    "stress": 425656
+  },
+  "train_sample": 1500000,
+  "test_late5_rate": 0.2719734391822891,
+  "valid_late5_rate": 0.3142189379294584,
+  "stress_late5_rate": 0.14619082075666737,
+  "bootstrap_replicates": 500,
+  "test_days": 121,
+  "xgb_params": {
+    "learning_rate": 0.08,
+    "max_depth": 10,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0
+  },
+  "rf_params": {
+    "n_estimators": 80,
+    "min_samples_leaf": 30,
+    "max_features": 0.5,
+    "max_samples": 0.25
+  },
+  "lr_C": 0.01
+}

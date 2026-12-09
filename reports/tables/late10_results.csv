@@ -1,0 +1,7 @@
+model,stage,test_auc,test_pr_auc,trees,ci_low,ci_high,base_rate
+Baseline,-,0.6778,0.2274,,,,0.0908
+XGBoost,S,0.7332,0.2497,88.0,,,0.0908
+XGBoost,S+W,0.7274,0.2293,64.0,,,0.0908
+XGBoost,S+W+E,0.7252,0.2291,106.0,,,0.0908
+XGBoost,S+W minus S,-0.0058,,,-0.0153,0.0028,0.0908
+XGBoost,"S+W minus S, adverse-weather stops",0.0147,,,-0.0113,0.0364,0.0908

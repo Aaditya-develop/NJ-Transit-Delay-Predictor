@@ -1,0 +1,10 @@
+data/raw/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+external_data/
+external_data.zip
+data/processed/
+logs/
+.DS_Store

@@ -1,0 +1,152 @@
+Finalize GroupAggregate  (cost=140384.47..140650.93 rows=655 width=44) (actual time=1052.133..1061.622 rows=31 loops=1)
+  Group Key: t.service_date
+  Buffers: shared hit=35 read=86645
+  InitPlan 1 (returns $0)
+    ->  Index Scan using lines_line_name_key on lines  (cost=0.15..8.17 rows=1 width=2) (actual time=79.962..79.969 rows=1 loops=1)
+          Index Cond: (line_name = 'Northeast Corridor'::text)
+          Buffers: shared read=2
+  ->  Gather Merge  (cost=140376.30..140623.11 rows=1310 width=44) (actual time=1051.943..1061.568 rows=31 loops=1)
+        Workers Planned: 2
+        Params Evaluated: $0
+        Workers Launched: 2
+        Buffers: shared hit=35 read=86645
+        ->  Partial GroupAggregate  (cost=139376.28..139471.88 rows=655 width=44) (actual time=938.633..939.946 rows=10 loops=3)
+              Group Key: t.service_date
+              Buffers: shared hit=35 read=86643
+              ->  Sort  (cost=139376.28..139394.09 rows=7124 width=5) (actual time=938.573..939.074 rows=11974 loops=3)
+                    Sort Key: t.service_date
+                    Sort Method: quicksort  Memory: 2659kB
+                    Buffers: shared hit=35 read=86643
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Parallel Hash Join  (cost=2701.45..138920.40 rows=7124 width=5) (actual time=739.785..936.021 rows=11974 loops=3)
+                          Hash Cond: (s.train_run_id = t.train_run_id)
+                          Buffers: shared hit=21 read=86641
+                          ->  Parallel Append  (cost=0.00..130016.14 rows=2362953 width=9) (actual time=85.719..733.232 rows=1890311 loops=3)
+                                Buffers: shared read=86503
+                                ->  Parallel Seq Scan on stops_2018_05 s_3  (cost=0.00..5147.04 rows=104859 width=9) (actual time=169.564..212.286 rows=251772 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2251
+                                      Buffers: shared read=3824
+                                ->  Parallel Seq Scan on stops_2018_08 s_6  (cost=0.00..5101.51 rows=102425 width=9) (actual time=87.568..129.353 rows=245873 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 6320
+                                      Buffers: shared read=3788
+                                ->  Parallel Seq Scan on stops_2018_07 s_5  (cost=0.00..4961.90 rows=100680 width=9) (actual time=0.073..79.929 rows=241448 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 3525
+                                      Buffers: shared read=3686
+                                ->  Parallel Seq Scan on stops_2018_04 s_2  (cost=0.00..4916.52 rows=100102 width=9) (actual time=0.076..56.087 rows=240063 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2724
+                                      Buffers: shared read=3652
+                                ->  Parallel Seq Scan on stops_2018_03 s_1  (cost=0.00..4907.69 rows=99374 width=9) (actual time=0.087..91.926 rows=238583 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 4237
+                                      Buffers: shared read=3643
+                                ->  Parallel Seq Scan on stops_2018_06 s_4  (cost=0.00..4810.95 rows=97768 width=9) (actual time=0.068..47.619 rows=234658 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 3220
+                                      Buffers: shared read=3572
+                                ->  Parallel Seq Scan on stops_2018_10 s_8  (cost=0.00..4589.18 rows=93243 width=9) (actual time=0.072..34.950 rows=223786 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2617
+                                      Buffers: shared read=3410
+                                ->  Parallel Seq Scan on stops_2019_10 s_20  (cost=0.00..4578.91 rows=93289 width=9) (actual time=0.080..49.861 rows=223913 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 1862
+                                      Buffers: shared read=3403
+                                ->  Parallel Seq Scan on stops_2020_01 s_23  (cost=0.00..4557.36 rows=93148 width=9) (actual time=0.089..58.436 rows=223627 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 1467
+                                      Buffers: shared read=3385
+                                ->  Parallel Seq Scan on stops_2019_05 s_15  (cost=0.00..4534.85 rows=92328 width=9) (actual time=0.083..37.981 rows=221589 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2063
+                                      Buffers: shared read=3370
+                                ->  Parallel Seq Scan on stops_2019_12 s_22  (cost=0.00..4522.71 rows=91808 width=9) (actual time=0.085..70.412 rows=220269 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2971
+                                      Buffers: shared read=3360
+                                ->  Parallel Seq Scan on stops_2020_03 s_25  (cost=0.00..4471.89 rows=116684 width=9) (actual time=0.070..29.558 rows=198417 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 1760
+                                      Buffers: shared read=3000
+                                ->  Parallel Seq Scan on stops_2018_09 s_7  (cost=0.00..4468.23 rows=90633 width=9) (actual time=0.081..40.476 rows=217459 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 3193
+                                      Buffers: shared read=3319
+                                ->  Parallel Seq Scan on stops_2019_11 s_21  (cost=0.00..4385.02 rows=89212 width=9) (actual time=0.076..72.666 rows=214167 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2221
+                                      Buffers: shared read=3258
+                                ->  Parallel Seq Scan on stops_2019_07 s_17  (cost=0.00..4356.67 rows=88001 width=9) (actual time=0.079..53.685 rows=211145 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 4023
+                                      Buffers: shared read=3236
+                                ->  Parallel Seq Scan on stops_2019_03 s_13  (cost=0.00..4328.02 rows=88289 width=9) (actual time=0.064..12.269 rows=70590 loops=3)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 515
+                                      Buffers: shared read=3217
+                                ->  Parallel Seq Scan on stops_2019_02 s_12  (cost=0.00..4325.36 rows=110892 width=9) (actual time=0.082..28.397 rows=94312 loops=2)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2204
+                                      Buffers: shared read=2906
+                                ->  Parallel Seq Scan on stops_2019_04 s_14  (cost=0.00..4319.19 rows=88011 width=9) (actual time=0.042..34.661 rows=211164 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 1801
+                                      Buffers: shared read=3210
+                                ->  Parallel Seq Scan on stops_2019_08 s_18  (cost=0.00..4294.18 rows=87189 width=9) (actual time=0.050..65.433 rows=209101 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2902
+                                      Buffers: shared read=3190
+                                ->  Parallel Seq Scan on stops_2018_11 s_9  (cost=0.00..4272.95 rows=86003 width=9) (actual time=0.049..46.533 rows=206309 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 4498
+                                      Buffers: shared read=3175
+                                ->  Parallel Seq Scan on stops_2019_06 s_16  (cost=0.00..4270.01 rows=86157 width=9) (actual time=0.057..69.357 rows=206933 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 4077
+                                      Buffers: shared read=3171
+                                ->  Parallel Seq Scan on stops_2019_01 s_11  (cost=0.00..4243.59 rows=86418 width=9) (actual time=0.049..41.764 rows=207435 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 1767
+                                      Buffers: shared read=3154
+                                ->  Parallel Seq Scan on stops_2020_02 s_24  (cost=0.00..4218.73 rows=86458 width=9) (actual time=0.047..60.956 rows=207573 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 696
+                                      Buffers: shared read=3134
+                                ->  Parallel Seq Scan on stops_2019_09 s_19  (cost=0.00..4215.09 rows=85331 width=9) (actual time=0.047..61.840 rows=204730 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 3415
+                                      Buffers: shared read=3131
+                                ->  Parallel Seq Scan on stops_2018_12 s_10  (cost=0.00..4198.51 rows=107758 width=9) (actual time=0.038..42.095 rows=183287 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 4054
+                                      Buffers: shared read=2821
+                                ->  Parallel Seq Scan on stops_2020_04 s_26  (cost=0.00..3265.58 rows=83968 width=9) (actual time=0.040..20.746 rows=142721 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 3830
+                                      Buffers: shared read=2188
+                                ->  Parallel Seq Scan on stops_2020_05 s_27  (cost=0.00..1939.74 rows=49725 width=9) (actual time=0.022..12.357 rows=84518 loops=1)
+                                      Filter: (status <> 'cancelled'::text)
+                                      Rows Removed by Filter: 2486
+                                      Buffers: shared read=1300
+                          ->  Parallel Hash  (cost=2691.61..2691.61 rows=787 width=12) (actual time=0.437..0.438 rows=1073 loops=3)
+                                Buckets: 4096 (originally 2048)  Batches: 1 (originally 1)  Memory Usage: 208kB
+                                Buffers: shared hit=1 read=134
+                                ->  Parallel Bitmap Heap Scan on trains t  (cost=25.48..2691.61 rows=787 width=12) (actual time=0.136..0.857 rows=3218 loops=1)
+                                      Recheck Cond: ((line_id = $0) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
+                                      Heap Blocks: exact=129
+                                      Buffers: shared hit=1 read=134
+                                      ->  Bitmap Index Scan on ix_trains_line_date  (cost=0.00..25.15 rows=1338 width=0) (actual time=0.106..0.107 rows=3218 loops=1)
+                                            Index Cond: ((line_id = $0) AND (service_date >= '2019-01-01'::date) AND (service_date <= '2019-01-31'::date))
+                                            Buffers: shared read=6
+Planning:
+  Buffers: shared hit=2 read=6
+Planning Time: 1.726 ms
+JIT:
+  Functions: 387
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 35.291 ms, Inlining 0.000 ms, Optimization 32.258 ms, Emission 305.687 ms, Total 373.236 ms
+Execution Time: 1069.252 ms

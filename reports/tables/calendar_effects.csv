@@ -1,0 +1,4 @@
+comparison,stops_flagged,late_rate_flagged,late_rate_other,raw_diff_pts,matched_diff_pts
+"Weekend vs weekday (same line, hour)",919730,0.2914,0.2715,1.9885,0.7844
+"Peak vs off-peak hours (same line, weekday)",2209482,0.2758,0.2744,0.1444,0.623
+"Holiday vs normal day (same line, hour, weekday)",156780,0.27,0.2752,-0.5202,-0.6776

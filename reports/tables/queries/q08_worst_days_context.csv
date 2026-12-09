@@ -1,0 +1,13 @@
+service_date,weekday,stops,late5_pct,cancelled_stops,prcp_day_mm,tmin_c,wspd_max_kmh,snow_hours,ice_hours,n_games,is_holiday,worst_line,worst_line_late5_pct
+2018-12-08,Sat,4295,80.5,9,0.0,-5.0,27.7,1,0,1,False,North Jersey Coast Line,87.8
+2018-12-09,Sun,4186,76.4,39,0.0,-3.3,13.0,0,0,1,False,Raritan Valley Line,82.1
+2018-12-07,Fri,8494,60.2,172,0.0,-2.2,35.3,0,0,0,False,Montclair-Boonton Line,64.1
+2018-12-16,Sun,4286,55.1,0,37.6,2.8,35.3,0,0,2,False,North Jersey Coast Line,60.9
+2018-12-18,Tue,7964,52.4,215,0.0,-2.2,37.1,0,0,2,False,Montclair-Boonton Line,69.6
+2018-11-11,Sun,4135,52.1,0,0.0,-1.1,20.5,0,0,2,True,Raritan Valley Line,61.3
+2018-12-17,Mon,8293,51.6,291,0.0,3.3,44.6,0,0,1,False,Main Line,60.2
+2018-12-10,Mon,8284,51.1,156,0.0,-5.0,22.3,0,0,0,False,Montclair-Boonton Line,61.8
+2018-11-02,Fri,8336,50.2,174,1.7,18.3,29.5,0,0,0,False,Gladstone Branch,55.0
+2018-12-13,Thu,7964,49.5,289,0.0,0.6,20.5,3,0,0,False,Raritan Valley Line,59.8
+2018-12-15,Sat,4278,49.4,19,5.2,8.3,24.1,0,0,1,False,Main Line,66.1
+2019-10-20,Sun,4270,48.2,10,16.9,7.2,9.4,0,0,2,False,North Jersey Coast Line,74.1
