@@ -8,3 +8,4 @@ external_data.zip
 data/processed/
 logs/
 .DS_Store
+sample_output/

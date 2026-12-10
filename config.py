@@ -19,8 +19,13 @@ RAW_EVENTS = RAW / "events"        # nflverse / NHL / NBA schedules
 RAW_OFFICIAL = RAW / "official"    # NJ Transit monthly performance
 RAW_STATIONS = RAW / "stations"    # reference station list with coordinates
 REFERENCE = ROOT / "data" / "reference"
-FIGURES = ROOT / "reports" / "figures"
-TABLES = ROOT / "reports" / "tables"
+# Output folder: reports/ by default. Set NJT_OUTPUT_DIR (e.g. to sample_output) to write
+# tables and figures somewhere else, so a test run never overwrites the published results.
+OUTPUT = Path(os.environ["NJT_OUTPUT_DIR"]).resolve() if os.environ.get("NJT_OUTPUT_DIR") else ROOT / "reports"
+FIGURES = OUTPUT / "figures"
+TABLES = OUTPUT / "tables"
+FIGURES.mkdir(parents=True, exist_ok=True)
+TABLES.mkdir(parents=True, exist_ok=True)
 
 TZ = "America/New_York"
 

@@ -18,7 +18,9 @@ def main():
         run_sql_file(conn, config.ROOT / "sql" / "01_schema.sql")
 
     files = sorted(glob.glob(str(config.RAW_NJT / "20[0-9][0-9]_[0-9][0-9].csv")))
-    assert len(files) == 27, f"expected 27 monthly files (2018_03 .. 2020_05), found {len(files)}"
+    assert files, f"no monthly files (YYYY_MM.csv) found in {config.RAW_NJT}"
+    if len(files) != 27:
+        print(f"  note: {len(files)} monthly file(s) found; the full study uses all 27 (2018_03 .. 2020_05)")
 
     with timer("COPY monthly CSVs"), conn.cursor() as cur:
         for path in files:
