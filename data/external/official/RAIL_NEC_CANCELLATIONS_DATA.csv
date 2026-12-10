@@ -1,0 +1,722 @@
+      YEAR,MONTH          ,CATEGORY                                                    ,CANCEL_COUNT,CANCEL_TOTAL,CANCEL_PERCENTAGE
+----------,---------------,------------------------------------------------------------,------------,------------,-----------------
+      2017,APRIL          ,AMTRAK                                                      ,          86,         124,             69.4
+      2017,APRIL          ,Carryover/Other                                             ,          23,         124,             18.5
+      2017,APRIL          ,Crew/Engineer Availability                                  ,           1,         124,               .8
+      2017,APRIL          ,Equipment Availability                                      ,           1,         124,               .8
+      2017,APRIL          ,Infrastructure Engineering                                  ,           2,         124,              1.6
+      2017,APRIL          ,Mechanical                                                  ,          10,         124,              8.1
+      2017,APRIL          ,Unpreventable                                               ,           1,         124,               .8
+      2017,AUGUST         ,AMTRAK                                                      ,          16,         100,               16
+      2017,AUGUST         ,Crew/Engineer Availability                                  ,          42,         100,               42
+      2017,AUGUST         ,Equipment Availability                                      ,          10,         100,               10
+      2017,AUGUST         ,Human Factor                                                ,           1,         100,                1
+      2017,AUGUST         ,Mechanical                                                  ,          29,         100,               29
+      2017,AUGUST         ,Other                                                       ,           1,         100,                1
+      2017,AUGUST         ,Unpreventable                                               ,           1,         100,                1
+      2017,DECEMBER       ,AMTRAK                                                      ,           8,          75,             10.7
+      2017,DECEMBER       ,Crew/Engineer Availability                                  ,          19,          75,             25.3
+      2017,DECEMBER       ,Equipment Availability                                      ,          22,          75,             29.3
+      2017,DECEMBER       ,Human Factor                                                ,           6,          75,                8
+      2017,DECEMBER       ,Mechanical                                                  ,          15,          75,               20
+      2017,DECEMBER       ,Unpreventable                                               ,           5,          75,              6.7
+      2017,FEBRUARY       ,AMTRAK                                                      ,           6,          25,               24
+      2017,FEBRUARY       ,Equipment Availability                                      ,           2,          25,                8
+      2017,FEBRUARY       ,Human Factor                                                ,           8,          25,               32
+      2017,FEBRUARY       ,Mechanical                                                  ,           7,          25,               28
+      2017,FEBRUARY       ,Unpreventable                                               ,           2,          25,                8
+      2017,JANUARY        ,AMTRAK                                                      ,          57,          82,             69.5
+      2017,JANUARY        ,Crew/Engineer Availability                                  ,           1,          82,              1.2
+      2017,JANUARY        ,Human Factor                                                ,           2,          82,              2.4
+      2017,JANUARY        ,Mechanical                                                  ,          16,          82,             19.5
+      2017,JANUARY        ,Other                                                       ,           1,          82,              1.2
+      2017,JANUARY        ,Unpreventable                                               ,           5,          82,              6.1
+      2017,JULY           ,AMTRAK                                                      ,          11,          50,               22
+      2017,JULY           ,Carryover/Other                                             ,           2,          50,                4
+      2017,JULY           ,Crew/Engineer Availability                                  ,          20,          50,               40
+      2017,JULY           ,Equipment Availability                                      ,           2,          50,                4
+      2017,JULY           ,Mechanical                                                  ,           9,          50,               18
+      2017,JULY           ,Other Railroads                                             ,           2,          50,                4
+      2017,JULY           ,Unpreventable                                               ,           4,          50,                8
+      2017,JUNE           ,AMTRAK                                                      ,           2,          31,              6.5
+      2017,JUNE           ,Crew/Engineer Availability                                  ,           7,          31,             22.6
+      2017,JUNE           ,Equipment Availability                                      ,           2,          31,              6.5
+      2017,JUNE           ,Human Factor                                                ,           5,          31,             16.1
+      2017,JUNE           ,Mechanical                                                  ,           8,          31,             25.8
+      2017,JUNE           ,Unpreventable                                               ,           7,          31,             22.6
+      2017,MARCH          ,AMTRAK                                                      ,          59,          76,             77.6
+      2017,MARCH          ,Crew/Engineer Availability                                  ,           1,          76,              1.3
+      2017,MARCH          ,Equipment Availability                                      ,           1,          76,              1.3
+      2017,MARCH          ,Human Factor                                                ,           5,          76,              6.6
+      2017,MARCH          ,Mechanical                                                  ,           7,          76,              9.2
+      2017,MARCH          ,Other                                                       ,           2,          76,              2.6
+      2017,MARCH          ,Unpreventable                                               ,           1,          76,              1.3
+      2017,MAY            ,AMTRAK                                                      ,           1,          48,              2.1
+      2017,MAY            ,Crew/Engineer Availability                                  ,          17,          48,             35.4
+      2017,MAY            ,Human Factor                                                ,           3,          48,              6.3
+      2017,MAY            ,Mechanical                                                  ,          22,          48,             45.8
+      2017,MAY            ,Other Railroads                                             ,           2,          48,              4.2
+      2017,MAY            ,Unpreventable                                               ,           3,          48,              6.3
+      2017,NOVEMBER       ,AMTRAK                                                      ,           4,          32,             12.5
+      2017,NOVEMBER       ,Carryover/Other                                             ,           3,          32,              9.4
+      2017,NOVEMBER       ,Crew/Engineer Availability                                  ,           5,          32,             15.6
+      2017,NOVEMBER       ,Equipment Availability                                      ,           4,          32,             12.5
+      2017,NOVEMBER       ,Human Factor                                                ,           1,          32,              3.1
+      2017,NOVEMBER       ,Mechanical                                                  ,          15,          32,             46.9
+      2017,OCTOBER        ,Carryover/Other                                             ,           3,          27,             11.1
+      2017,OCTOBER        ,Crew/Engineer Availability                                  ,           8,          27,             29.6
+      2017,OCTOBER        ,Equipment Availability                                      ,           3,          27,             11.1
+      2017,OCTOBER        ,Human Factor                                                ,           6,          27,             22.2
+      2017,OCTOBER        ,Mechanical                                                  ,           6,          27,             22.2
+      2017,OCTOBER        ,Unpreventable                                               ,           1,          27,              3.7
+      2017,SEPTEMBER      ,AMTRAK                                                      ,          16,          44,             36.4
+      2017,SEPTEMBER      ,Crew/Engineer Availability                                  ,           9,          44,             20.5
+      2017,SEPTEMBER      ,Human Factor                                                ,           2,          44,              4.5
+      2017,SEPTEMBER      ,Mechanical                                                  ,          17,          44,             38.6
+      2018,APRIL          ,AMTRAK                                                      ,           7,          46,             15.2
+      2018,APRIL          ,Crew/Engineer Availability                                  ,           8,          46,             17.4
+      2018,APRIL          ,Equipment Availability                                      ,           1,          46,              2.2
+      2018,APRIL          ,Human Factor                                                ,           3,          46,              6.5
+      2018,APRIL          ,Mechanical                                                  ,          21,          46,             45.7
+      2018,APRIL          ,Unpreventable                                               ,           6,          46,               13
+      2018,AUGUST         ,AMTRAK                                                      ,           4,         130,              3.1
+      2018,AUGUST         ,Carryover/Other                                             ,           1,         130,               .8
+      2018,AUGUST         ,Crew/Engineer Availability                                  ,          19,         130,             14.6
+      2018,AUGUST         ,Equipment Availability                                      ,          61,         130,             46.9
+      2018,AUGUST         ,Human Factor                                                ,           3,         130,              2.3
+      2018,AUGUST         ,Mechanical                                                  ,          17,         130,             13.1
+      2018,AUGUST         ,Other                                                       ,           1,         130,               .8
+      2018,AUGUST         ,Technologies                                                ,           4,         130,              3.1
+      2018,AUGUST         ,Unpreventable                                               ,          20,         130,             15.4
+      2018,DECEMBER       ,AMTRAK                                                      ,           1,          84,              1.2
+      2018,DECEMBER       ,Carryover/Other                                             ,           1,          84,              1.2
+      2018,DECEMBER       ,Crew/Engineer Availability                                  ,           7,          84,              8.3
+      2018,DECEMBER       ,Equipment Availability                                      ,          45,          84,             53.6
+      2018,DECEMBER       ,Human Factor                                                ,           1,          84,              1.2
+      2018,DECEMBER       ,Mechanical                                                  ,          20,          84,             23.8
+      2018,DECEMBER       ,Technologies                                                ,           3,          84,              3.6
+      2018,DECEMBER       ,Unpreventable                                               ,           6,          84,              7.1
+      2018,FEBRUARY       ,AMTRAK                                                      ,          14,          46,             30.4
+      2018,FEBRUARY       ,Carryover/Other                                             ,           2,          46,              4.3
+      2018,FEBRUARY       ,Crew/Engineer Availability                                  ,           1,          46,              2.2
+      2018,FEBRUARY       ,Equipment Availability                                      ,           6,          46,               13
+      2018,FEBRUARY       ,Human Factor                                                ,           7,          46,             15.2
+      2018,FEBRUARY       ,Mechanical                                                  ,          15,          46,             32.6
+      2018,FEBRUARY       ,Unpreventable                                               ,           1,          46,              2.2
+      2018,JANUARY        ,AMTRAK                                                      ,          28,         119,             23.5
+      2018,JANUARY        ,Carryover/Other                                             ,           1,         119,               .8
+      2018,JANUARY        ,Crew/Engineer Availability                                  ,           4,         119,              3.4
+      2018,JANUARY        ,Equipment Availability                                      ,          55,         119,             46.2
+      2018,JANUARY        ,Human Factor                                                ,           5,         119,              4.2
+      2018,JANUARY        ,Mechanical                                                  ,          16,         119,             13.4
+      2018,JANUARY        ,Unpreventable                                               ,          10,         119,              8.4
+      2018,JULY           ,AMTRAK                                                      ,           6,          54,             11.1
+      2018,JULY           ,Crew/Engineer Availability                                  ,           1,          54,              1.9
+      2018,JULY           ,Equipment Availability                                      ,          17,          54,             31.5
+      2018,JULY           ,Human Factor                                                ,          11,          54,             20.4
+      2018,JULY           ,Infrastructure Engineering                                  ,           3,          54,              5.6
+      2018,JULY           ,Mechanical                                                  ,          10,          54,             18.5
+      2018,JULY           ,Other                                                       ,           4,          54,              7.4
+      2018,JULY           ,Unpreventable                                               ,           2,          54,              3.7
+      2018,JUNE           ,AMTRAK                                                      ,          11,          46,             23.9
+      2018,JUNE           ,Carryover/Other                                             ,           1,          46,              2.2
+      2018,JUNE           ,Crew/Engineer Availability                                  ,           9,          46,             19.6
+      2018,JUNE           ,Equipment Availability                                      ,           1,          46,              2.2
+      2018,JUNE           ,Human Factor                                                ,           1,          46,              2.2
+      2018,JUNE           ,Mechanical                                                  ,          21,          46,             45.7
+      2018,JUNE           ,Unpreventable                                               ,           2,          46,              4.3
+      2018,MARCH          ,AMTRAK                                                      ,          96,         129,             74.4
+      2018,MARCH          ,Carryover/Other                                             ,           2,         129,              1.6
+      2018,MARCH          ,Crew/Engineer Availability                                  ,           2,         129,              1.6
+      2018,MARCH          ,Equipment Availability                                      ,           2,         129,              1.6
+      2018,MARCH          ,Human Factor                                                ,           2,         129,              1.6
+      2018,MARCH          ,Infrastructure Engineering                                  ,           1,         129,               .8
+      2018,MARCH          ,Mechanical                                                  ,           9,         129,                7
+      2018,MARCH          ,Other Railroads                                             ,           1,         129,               .8
+      2018,MARCH          ,Unpreventable                                               ,          14,         129,             10.9
+      2018,MAY            ,AMTRAK                                                      ,          20,          49,             40.8
+      2018,MAY            ,Carryover/Other                                             ,           1,          49,                2
+      2018,MAY            ,Crew/Engineer Availability                                  ,           3,          49,              6.1
+      2018,MAY            ,Equipment Availability                                      ,           4,          49,              8.2
+      2018,MAY            ,Human Factor                                                ,           4,          49,              8.2
+      2018,MAY            ,Mechanical                                                  ,          14,          49,             28.6
+      2018,MAY            ,Unpreventable                                               ,           3,          49,              6.1
+      2018,NOVEMBER       ,AMTRAK                                                      ,          15,          68,             22.1
+      2018,NOVEMBER       ,Crew/Engineer Availability                                  ,           3,          68,              4.4
+      2018,NOVEMBER       ,Equipment Availability                                      ,          18,          68,             26.5
+      2018,NOVEMBER       ,Human Factor                                                ,           5,          68,              7.4
+      2018,NOVEMBER       ,Mechanical                                                  ,          15,          68,             22.1
+      2018,NOVEMBER       ,Technologies                                                ,           4,          68,              5.9
+      2018,NOVEMBER       ,Unpreventable                                               ,           8,          68,             11.8
+      2018,OCTOBER        ,AMTRAK                                                      ,          12,          74,             16.2
+      2018,OCTOBER        ,Crew/Engineer Availability                                  ,           6,          74,              8.1
+      2018,OCTOBER        ,Equipment Availability                                      ,          15,          74,             20.3
+      2018,OCTOBER        ,Human Factor                                                ,           5,          74,              6.8
+      2018,OCTOBER        ,Mechanical                                                  ,          17,          74,               23
+      2018,OCTOBER        ,Other                                                       ,          16,          74,             21.6
+      2018,OCTOBER        ,Technologies                                                ,           2,          74,              2.7
+      2018,OCTOBER        ,Unpreventable                                               ,           1,          74,              1.4
+      2018,SEPTEMBER      ,AMTRAK                                                      ,          20,          85,             23.5
+      2018,SEPTEMBER      ,Crew/Engineer Availability                                  ,           2,          85,              2.4
+      2018,SEPTEMBER      ,Equipment Availability                                      ,          27,          85,             31.8
+      2018,SEPTEMBER      ,Human Factor                                                ,           8,          85,              9.4
+      2018,SEPTEMBER      ,Mechanical                                                  ,          20,          85,             23.5
+      2018,SEPTEMBER      ,Unpreventable                                               ,           8,          85,              9.4
+      2019,APRIL          ,AMTRAK                                                      ,           4,          18,             22.2
+      2019,APRIL          ,Crew/Engineer Availability                                  ,           2,          18,             11.1
+      2019,APRIL          ,Equipment Availability                                      ,           1,          18,              5.6
+      2019,APRIL          ,Human Factor                                                ,           3,          18,             16.7
+      2019,APRIL          ,Mechanical                                                  ,           5,          18,             27.8
+      2019,APRIL          ,Technologies                                                ,           1,          18,              5.6
+      2019,APRIL          ,Unpreventable                                               ,           2,          18,             11.1
+      2019,AUGUST         ,AMTRAK                                                      ,           1,          55,              1.8
+      2019,AUGUST         ,Crew/Engineer Availability                                  ,          29,          55,             52.7
+      2019,AUGUST         ,Equipment Availability                                      ,           4,          55,              7.3
+      2019,AUGUST         ,Human Factor                                                ,           5,          55,              9.1
+      2019,AUGUST         ,Mechanical                                                  ,          13,          55,             23.6
+      2019,AUGUST         ,Technologies                                                ,           2,          55,              3.6
+      2019,AUGUST         ,Unpreventable                                               ,           1,          55,              1.8
+      2019,DECEMBER       ,Crew/Engineer Availability                                  ,          22,          42,             52.4
+      2019,DECEMBER       ,Equipment Availability                                      ,           2,          42,              4.8
+      2019,DECEMBER       ,Human Factor                                                ,           3,          42,              7.1
+      2019,DECEMBER       ,Mechanical                                                  ,           6,          42,             14.3
+      2019,DECEMBER       ,Technologies                                                ,           5,          42,             11.9
+      2019,DECEMBER       ,Unpreventable                                               ,           4,          42,              9.5
+      2019,FEBRUARY       ,AMTRAK                                                      ,           5,          44,             11.4
+      2019,FEBRUARY       ,Crew/Engineer Availability                                  ,           2,          44,              4.5
+      2019,FEBRUARY       ,Equipment Availability                                      ,           5,          44,             11.4
+      2019,FEBRUARY       ,Human Factor                                                ,           3,          44,              6.8
+      2019,FEBRUARY       ,Mechanical                                                  ,          24,          44,             54.5
+      2019,FEBRUARY       ,Technologies                                                ,           3,          44,              6.8
+      2019,FEBRUARY       ,Unpreventable                                               ,           2,          44,              4.5
+      2019,JANUARY        ,AMTRAK                                                      ,           4,          74,              5.4
+      2019,JANUARY        ,Crew/Engineer Availability                                  ,           1,          74,              1.4
+      2019,JANUARY        ,Equipment Availability                                      ,          46,          74,             62.2
+      2019,JANUARY        ,Mechanical                                                  ,          15,          74,             20.3
+      2019,JANUARY        ,Technologies                                                ,           6,          74,              8.1
+      2019,JANUARY        ,Unpreventable                                               ,           2,          74,              2.7
+      2019,JULY           ,AMTRAK                                                      ,          27,         122,             22.1
+      2019,JULY           ,Crew/Engineer Availability                                  ,          43,         122,             35.2
+      2019,JULY           ,Equipment Availability                                      ,          18,         122,             14.8
+      2019,JULY           ,Human Factor                                                ,           1,         122,               .8
+      2019,JULY           ,Mechanical                                                  ,          21,         122,             17.2
+      2019,JULY           ,Technologies                                                ,           4,         122,              3.3
+      2019,JULY           ,Unpreventable                                               ,           8,         122,              6.6
+      2019,JUNE           ,AMTRAK                                                      ,          14,          94,             14.9
+      2019,JUNE           ,Crew/Engineer Availability                                  ,          63,          94,               67
+      2019,JUNE           ,Equipment Availability                                      ,           3,          94,              3.2
+      2019,JUNE           ,Human Factor                                                ,           3,          94,              3.2
+      2019,JUNE           ,Mechanical                                                  ,           9,          94,              9.6
+      2019,JUNE           ,Technologies                                                ,           1,          94,              1.1
+      2019,JUNE           ,Unpreventable                                               ,           1,          94,              1.1
+      2019,MARCH          ,AMTRAK                                                      ,           2,          29,              6.9
+      2019,MARCH          ,Equipment Availability                                      ,           6,          29,             20.7
+      2019,MARCH          ,Human Factor                                                ,           2,          29,              6.9
+      2019,MARCH          ,Mechanical                                                  ,          13,          29,             44.8
+      2019,MARCH          ,Technologies                                                ,           3,          29,             10.3
+      2019,MARCH          ,Unpreventable                                               ,           3,          29,             10.3
+      2019,MAY            ,AMTRAK                                                      ,           4,          39,             10.3
+      2019,MAY            ,Crew/Engineer Availability                                  ,           3,          39,              7.7
+      2019,MAY            ,Equipment Availability                                      ,           2,          39,              5.1
+      2019,MAY            ,Human Factor                                                ,           4,          39,             10.3
+      2019,MAY            ,Mechanical                                                  ,          16,          39,               41
+      2019,MAY            ,Technologies                                                ,           7,          39,             17.9
+      2019,MAY            ,Unpreventable                                               ,           3,          39,              7.7
+      2019,NOVEMBER       ,AMTRAK                                                      ,           4,          30,             13.3
+      2019,NOVEMBER       ,Crew/Engineer Availability                                  ,           9,          30,               30
+      2019,NOVEMBER       ,Equipment Availability                                      ,           3,          30,               10
+      2019,NOVEMBER       ,Mechanical                                                  ,           7,          30,             23.3
+      2019,NOVEMBER       ,Technologies                                                ,           6,          30,               20
+      2019,NOVEMBER       ,Unpreventable                                               ,           1,          30,              3.3
+      2019,OCTOBER        ,Crew/Engineer Availability                                  ,          14,          40,               35
+      2019,OCTOBER        ,Equipment Availability                                      ,           2,          40,                5
+      2019,OCTOBER        ,Human Factor                                                ,           6,          40,               15
+      2019,OCTOBER        ,Mechanical                                                  ,           9,          40,             22.5
+      2019,OCTOBER        ,Technologies                                                ,           7,          40,             17.5
+      2019,OCTOBER        ,Unpreventable                                               ,           2,          40,                5
+      2019,SEPTEMBER      ,AMTRAK                                                      ,           1,          68,              1.5
+      2019,SEPTEMBER      ,Crew/Engineer Availability                                  ,          33,          68,             48.5
+      2019,SEPTEMBER      ,Equipment Availability                                      ,           4,          68,              5.9
+      2019,SEPTEMBER      ,Human Factor                                                ,          12,          68,             17.6
+      2019,SEPTEMBER      ,Mechanical                                                  ,          11,          68,             16.2
+      2019,SEPTEMBER      ,Technologies                                                ,           5,          68,              7.4
+      2019,SEPTEMBER      ,Unpreventable                                               ,           2,          68,              2.9
+      2020,APRIL          ,AMTRAK                                                      ,           1,          72,              1.4
+      2020,APRIL          ,Crew/Engineer Availability                                  ,          65,          72,             90.3
+      2020,APRIL          ,Mechanical                                                  ,           4,          72,              5.6
+      2020,APRIL          ,Technologies                                                ,           2,          72,              2.8
+      2020,AUGUST         ,Carryover/Other                                             ,           1,         218,               .5
+      2020,AUGUST         ,Crew/Engineer Availability                                  ,          89,         218,             40.8
+      2020,AUGUST         ,Equipment Availability                                      ,           1,         218,               .5
+      2020,AUGUST         ,Human Factor                                                ,           4,         218,              1.8
+      2020,AUGUST         ,Infrastructure Engineering                                  ,           1,         218,               .5
+      2020,AUGUST         ,Mechanical                                                  ,          16,         218,              7.3
+      2020,AUGUST         ,Technologies                                                ,           7,         218,              3.2
+      2020,AUGUST         ,Unpreventable                                               ,          99,         218,             45.4
+      2020,DECEMBER       ,AMTRAK                                                      ,           2,         136,              1.5
+      2020,DECEMBER       ,Crew/Engineer Availability                                  ,           8,         136,              5.9
+      2020,DECEMBER       ,Equipment Availability                                      ,          24,         136,             17.6
+      2020,DECEMBER       ,Human Factor                                                ,           2,         136,              1.5
+      2020,DECEMBER       ,Mechanical                                                  ,          28,         136,             20.6
+      2020,DECEMBER       ,Technologies                                                ,          16,         136,             11.8
+      2020,DECEMBER       ,Unpreventable                                               ,          56,         136,             41.2
+      2020,FEBRUARY       ,AMTRAK                                                      ,          33,          48,             68.8
+      2020,FEBRUARY       ,Human Factor                                                ,           5,          48,             10.4
+      2020,FEBRUARY       ,Mechanical                                                  ,           6,          48,             12.5
+      2020,FEBRUARY       ,Technologies                                                ,           3,          48,              6.3
+      2020,FEBRUARY       ,Unpreventable                                               ,           1,          48,              2.1
+      2020,JANUARY        ,AMTRAK                                                      ,           1,          51,                2
+      2020,JANUARY        ,Crew/Engineer Availability                                  ,           5,          51,              9.8
+      2020,JANUARY        ,Equipment Availability                                      ,          12,          51,             23.5
+      2020,JANUARY        ,Human Factor                                                ,           2,          51,              3.9
+      2020,JANUARY        ,Mechanical                                                  ,          24,          51,             47.1
+      2020,JANUARY        ,Technologies                                                ,           5,          51,              9.8
+      2020,JANUARY        ,Unpreventable                                               ,           2,          51,              3.9
+      2020,JULY           ,AMTRAK                                                      ,          38,         189,             20.1
+      2020,JULY           ,Crew/Engineer Availability                                  ,          85,         189,               45
+      2020,JULY           ,Equipment Availability                                      ,          20,         189,             10.6
+      2020,JULY           ,Human Factor                                                ,           1,         189,               .5
+      2020,JULY           ,Infrastructure Engineering                                  ,           4,         189,              2.1
+      2020,JULY           ,Mechanical                                                  ,          27,         189,             14.3
+      2020,JULY           ,Technologies                                                ,           8,         189,              4.2
+      2020,JULY           ,Unpreventable                                               ,           6,         189,              3.2
+      2020,JUNE           ,Crew/Engineer Availability                                  ,          27,          31,             87.1
+      2020,JUNE           ,Mechanical                                                  ,           3,          31,              9.7
+      2020,JUNE           ,Technologies                                                ,           1,          31,              3.2
+      2020,MARCH          ,AMTRAK                                                      ,          19,          83,             22.9
+      2020,MARCH          ,Crew/Engineer Availability                                  ,          32,          83,             38.6
+      2020,MARCH          ,Equipment Availability                                      ,           5,          83,                6
+      2020,MARCH          ,Human Factor                                                ,           7,          83,              8.4
+      2020,MARCH          ,Mechanical                                                  ,           8,          83,              9.6
+      2020,MARCH          ,Technologies                                                ,          11,          83,             13.3
+      2020,MARCH          ,Unpreventable                                               ,           1,          83,              1.2
+      2020,MAY            ,Crew/Engineer Availability                                  ,          87,          92,             94.6
+      2020,MAY            ,Mechanical                                                  ,           5,          92,              5.4
+      2020,NOVEMBER       ,AMTRAK                                                      ,           3,          42,              7.1
+      2020,NOVEMBER       ,Crew/Engineer Availability                                  ,           3,          42,              7.1
+      2020,NOVEMBER       ,Human Factor                                                ,           1,          42,              2.4
+      2020,NOVEMBER       ,Mechanical                                                  ,          17,          42,             40.5
+      2020,NOVEMBER       ,Technologies                                                ,          10,          42,             23.8
+      2020,NOVEMBER       ,Unpreventable                                               ,           8,          42,               19
+      2020,OCTOBER        ,AMTRAK                                                      ,           4,          31,             12.9
+      2020,OCTOBER        ,Crew/Engineer Availability                                  ,           4,          31,             12.9
+      2020,OCTOBER        ,Human Factor                                                ,           5,          31,             16.1
+      2020,OCTOBER        ,Mechanical                                                  ,           8,          31,             25.8
+      2020,OCTOBER        ,Technologies                                                ,           7,          31,             22.6
+      2020,OCTOBER        ,Unpreventable                                               ,           3,          31,              9.7
+      2020,SEPTEMBER      ,AMTRAK                                                      ,           1,          46,              2.2
+      2020,SEPTEMBER      ,Crew/Engineer Availability                                  ,          11,          46,             23.9
+      2020,SEPTEMBER      ,Equipment Availability                                      ,           2,          46,              4.3
+      2020,SEPTEMBER      ,Human Factor                                                ,           3,          46,              6.5
+      2020,SEPTEMBER      ,Mechanical                                                  ,          23,          46,               50
+      2020,SEPTEMBER      ,Technologies                                                ,           3,          46,              6.5
+      2020,SEPTEMBER      ,Unpreventable                                               ,           3,          46,              6.5
+      2021,APRIL          ,AMTRAK                                                      ,           6,          40,               15
+      2021,APRIL          ,Equipment Availability                                      ,           1,          40,              2.5
+      2021,APRIL          ,Human Factor                                                ,           5,          40,             12.5
+      2021,APRIL          ,Infrastructure Engineering                                  ,           1,          40,              2.5
+      2021,APRIL          ,Mechanical                                                  ,          25,          40,             62.5
+      2021,APRIL          ,Other Railroads                                             ,           1,          40,              2.5
+      2021,APRIL          ,Unpreventable                                               ,           1,          40,              2.5
+      2021,AUGUST         ,AMTRAK                                                      ,           2,          40,                5
+      2021,AUGUST         ,Carryover/Other                                             ,           2,          40,                5
+      2021,AUGUST         ,Human Factor                                                ,           5,          40,             12.5
+      2021,AUGUST         ,Infrastructure Engineering                                  ,           1,          40,              2.5
+      2021,AUGUST         ,Mechanical                                                  ,          26,          40,               65
+      2021,AUGUST         ,Unpreventable                                               ,           4,          40,               10
+      2021,DECEMBER       ,AMTRAK                                                      ,           2,          50,                4
+      2021,DECEMBER       ,Carryover/Other                                             ,           1,          50,                2
+      2021,DECEMBER       ,Crew/Engineer Availability                                  ,           5,          50,               10
+      2021,DECEMBER       ,Equipment Availability                                      ,           4,          50,                8
+      2021,DECEMBER       ,Human Factor                                                ,           9,          50,               18
+      2021,DECEMBER       ,Mechanical                                                  ,          25,          50,               50
+      2021,DECEMBER       ,Unpreventable                                               ,           4,          50,                8
+      2021,FEBRUARY       ,AMTRAK                                                      ,           1,          81,              1.2
+      2021,FEBRUARY       ,Carryover/Other                                             ,           1,          81,              1.2
+      2021,FEBRUARY       ,Crew/Engineer Availability                                  ,           3,          81,              3.7
+      2021,FEBRUARY       ,Equipment Availability                                      ,          11,          81,             13.6
+      2021,FEBRUARY       ,Human Factor                                                ,          10,          81,             12.3
+      2021,FEBRUARY       ,Mechanical                                                  ,          32,          81,             39.5
+      2021,FEBRUARY       ,Unpreventable                                               ,          23,          81,             28.4
+      2021,JANUARY        ,AMTRAK                                                      ,           2,          76,              2.6
+      2021,JANUARY        ,Equipment Availability                                      ,          16,          76,             21.1
+      2021,JANUARY        ,Human Factor                                                ,           6,          76,              7.9
+      2021,JANUARY        ,Mechanical                                                  ,          45,          76,             59.2
+      2021,JANUARY        ,Unpreventable                                               ,           7,          76,              9.2
+      2021,JULY           ,AMTRAK                                                      ,          12,          53,             22.6
+      2021,JULY           ,Equipment Availability                                      ,           1,          53,              1.9
+      2021,JULY           ,Human Factor                                                ,           2,          53,              3.8
+      2021,JULY           ,Infrastructure Engineering                                  ,           1,          53,              1.9
+      2021,JULY           ,Mechanical                                                  ,          31,          53,             58.5
+      2021,JULY           ,Unpreventable                                               ,           6,          53,             11.3
+      2021,JUNE           ,AMTRAK                                                      ,           1,          47,              2.1
+      2021,JUNE           ,Crew/Engineer Availability                                  ,           3,          47,              6.4
+      2021,JUNE           ,Equipment Availability                                      ,           3,          47,              6.4
+      2021,JUNE           ,Human Factor                                                ,           2,          47,              4.3
+      2021,JUNE           ,Mechanical                                                  ,          32,          47,             68.1
+      2021,JUNE           ,Unpreventable                                               ,           6,          47,             12.8
+      2021,MARCH          ,AMTRAK                                                      ,           2,          39,              5.1
+      2021,MARCH          ,Equipment Availability                                      ,           4,          39,             10.3
+      2021,MARCH          ,Human Factor                                                ,           6,          39,             15.4
+      2021,MARCH          ,Mechanical                                                  ,          26,          39,             66.7
+      2021,MARCH          ,Unpreventable                                               ,           1,          39,              2.6
+      2021,MAY            ,AMTRAK                                                      ,           4,          37,             10.8
+      2021,MAY            ,Carryover/Other                                             ,           1,          37,              2.7
+      2021,MAY            ,Equipment Availability                                      ,           1,          37,              2.7
+      2021,MAY            ,Human Factor                                                ,           2,          37,              5.4
+      2021,MAY            ,Mechanical                                                  ,          23,          37,             62.2
+      2021,MAY            ,Unpreventable                                               ,           6,          37,             16.2
+      2021,NOVEMBER       ,AMTRAK                                                      ,           4,          51,              7.8
+      2021,NOVEMBER       ,Crew/Engineer Availability                                  ,           1,          51,                2
+      2021,NOVEMBER       ,Equipment Availability                                      ,           4,          51,              7.8
+      2021,NOVEMBER       ,Human Factor                                                ,           8,          51,             15.7
+      2021,NOVEMBER       ,Mechanical                                                  ,          29,          51,             56.9
+      2021,NOVEMBER       ,Unpreventable                                               ,           5,          51,              9.8
+      2021,OCTOBER        ,AMTRAK                                                      ,          13,          85,             15.3
+      2021,OCTOBER        ,Crew/Engineer Availability                                  ,           1,          85,              1.2
+      2021,OCTOBER        ,Equipment Availability                                      ,           4,          85,              4.7
+      2021,OCTOBER        ,Human Factor                                                ,           5,          85,              5.9
+      2021,OCTOBER        ,Mechanical                                                  ,          43,          85,             50.6
+      2021,OCTOBER        ,Unpreventable                                               ,          19,          85,             22.4
+      2021,SEPTEMBER      ,AMTRAK                                                      ,          37,          75,             49.3
+      2021,SEPTEMBER      ,Crew/Engineer Availability                                  ,           1,          75,              1.3
+      2021,SEPTEMBER      ,Equipment Availability                                      ,           2,          75,              2.7
+      2021,SEPTEMBER      ,Human Factor                                                ,           5,          75,              6.7
+      2021,SEPTEMBER      ,Infrastructure Engineering                                  ,           1,          75,              1.3
+      2021,SEPTEMBER      ,Mechanical                                                  ,          26,          75,             34.7
+      2021,SEPTEMBER      ,Unpreventable                                               ,           3,          75,                4
+      2022,APRIL          ,AMTRAK                                                      ,           3,          38,              7.9
+      2022,APRIL          ,Equipment Availability                                      ,           2,          38,              5.3
+      2022,APRIL          ,Human Factor                                                ,           2,          38,              5.3
+      2022,APRIL          ,Mechanical                                                  ,          30,          38,             78.9
+      2022,APRIL          ,Unpreventable                                               ,           1,          38,              2.6
+      2022,AUGUST         ,AMTRAK                                                      ,          30,         125,               24
+      2022,AUGUST         ,Crew/Engineer Availability                                  ,           1,         125,               .8
+      2022,AUGUST         ,Equipment Availability                                      ,          16,         125,             12.8
+      2022,AUGUST         ,Human Factor                                                ,          15,         125,               12
+      2022,AUGUST         ,Mechanical                                                  ,          52,         125,             41.6
+      2022,AUGUST         ,Technologies                                                ,           2,         125,              1.6
+      2022,AUGUST         ,Unpreventable                                               ,           9,         125,              7.2
+      2022,DECEMBER       ,AMTRAK                                                      ,           1,          23,              4.3
+      2022,DECEMBER       ,Mechanical                                                  ,          21,          23,             91.3
+      2022,DECEMBER       ,Unpreventable                                               ,           1,          23,              4.3
+      2022,FEBRUARY       ,AMTRAK                                                      ,          21,          83,             25.3
+      2022,FEBRUARY       ,Crew/Engineer Availability                                  ,           4,          83,              4.8
+      2022,FEBRUARY       ,Equipment Availability                                      ,          10,          83,               12
+      2022,FEBRUARY       ,Human Factor                                                ,           3,          83,              3.6
+      2022,FEBRUARY       ,Infrastructure Engineering                                  ,           1,          83,              1.2
+      2022,FEBRUARY       ,Mechanical                                                  ,          42,          83,             50.6
+      2022,FEBRUARY       ,Unpreventable                                               ,           2,          83,              2.4
+      2022,JANUARY        ,AMTRAK                                                      ,           6,          69,              8.7
+      2022,JANUARY        ,Crew/Engineer Availability                                  ,           3,          69,              4.3
+      2022,JANUARY        ,Equipment Availability                                      ,           6,          69,              8.7
+      2022,JANUARY        ,Human Factor                                                ,           9,          69,               13
+      2022,JANUARY        ,Mechanical                                                  ,          35,          69,             50.7
+      2022,JANUARY        ,Unpreventable                                               ,          10,          69,             14.5
+      2022,JULY           ,AMTRAK                                                      ,          15,          82,             18.3
+      2022,JULY           ,Equipment Availability                                      ,           5,          82,              6.1
+      2022,JULY           ,Human Factor                                                ,           8,          82,              9.8
+      2022,JULY           ,Mechanical                                                  ,          54,          82,             65.9
+      2022,JUNE           ,AMTRAK                                                      ,           5,         128,              3.9
+      2022,JUNE           ,Crew/Engineer Availability                                  ,          78,         128,             60.9
+      2022,JUNE           ,Equipment Availability                                      ,           1,         128,               .8
+      2022,JUNE           ,Human Factor                                                ,           6,         128,              4.7
+      2022,JUNE           ,Infrastructure Engineering                                  ,           2,         128,              1.6
+      2022,JUNE           ,Mechanical                                                  ,          34,         128,             26.6
+      2022,JUNE           ,Unpreventable                                               ,           2,         128,              1.6
+      2022,MARCH          ,AMTRAK                                                      ,           2,          35,              5.7
+      2022,MARCH          ,Carryover/Other                                             ,           1,          35,              2.9
+      2022,MARCH          ,Human Factor                                                ,           5,          35,             14.3
+      2022,MARCH          ,Mechanical                                                  ,          27,          35,             77.1
+      2022,MAY            ,AMTRAK                                                      ,         104,         140,             74.3
+      2022,MAY            ,Crew/Engineer Availability                                  ,           2,         140,              1.4
+      2022,MAY            ,Equipment Availability                                      ,           2,         140,              1.4
+      2022,MAY            ,Human Factor                                                ,           5,         140,              3.6
+      2022,MAY            ,Infrastructure Engineering                                  ,           2,         140,              1.4
+      2022,MAY            ,Mechanical                                                  ,          23,         140,             16.4
+      2022,MAY            ,Unpreventable                                               ,           2,         140,              1.4
+      2022,NOVEMBER       ,AMTRAK                                                      ,           8,          52,             15.4
+      2022,NOVEMBER       ,Equipment Availability                                      ,           1,          52,              1.9
+      2022,NOVEMBER       ,Human Factor                                                ,           9,          52,             17.3
+      2022,NOVEMBER       ,Infrastructure Engineering                                  ,           1,          52,              1.9
+      2022,NOVEMBER       ,Mechanical                                                  ,          26,          52,               50
+      2022,NOVEMBER       ,Unpreventable                                               ,           7,          52,             13.5
+      2022,OCTOBER        ,AMTRAK                                                      ,           8,          70,             11.4
+      2022,OCTOBER        ,Equipment Availability                                      ,           8,          70,             11.4
+      2022,OCTOBER        ,Human Factor                                                ,           4,          70,              5.7
+      2022,OCTOBER        ,Infrastructure Engineering                                  ,           1,          70,              1.4
+      2022,OCTOBER        ,Mechanical                                                  ,          48,          70,             68.6
+      2022,OCTOBER        ,Unpreventable                                               ,           1,          70,              1.4
+      2022,SEPTEMBER      ,AMTRAK                                                      ,           7,          87,                8
+      2022,SEPTEMBER      ,Equipment Availability                                      ,           7,          87,                8
+      2022,SEPTEMBER      ,Human Factor                                                ,           7,          87,                8
+      2022,SEPTEMBER      ,Mechanical                                                  ,          35,          87,             40.2
+      2022,SEPTEMBER      ,Other Railroads                                             ,          26,          87,             29.9
+      2022,SEPTEMBER      ,Unpreventable                                               ,           5,          87,              5.7
+      2023,APRIL          ,AMTRAK                                                      ,           4,          32,             12.5
+      2023,APRIL          ,Human Factor                                                ,           4,          32,             12.5
+      2023,APRIL          ,Mechanical                                                  ,          22,          32,             68.8
+      2023,APRIL          ,Unpreventable                                               ,           2,          32,              6.3
+      2023,AUGUST         ,AMTRAK                                                      ,           4,          52,              7.7
+      2023,AUGUST         ,Human Factor                                                ,           7,          52,             13.5
+      2023,AUGUST         ,Mechanical                                                  ,          34,          52,             65.4
+      2023,AUGUST         ,Unpreventable                                               ,           7,          52,             13.5
+      2023,DECEMBER       ,AMTRAK                                                      ,          22,          63,             34.9
+      2023,DECEMBER       ,Equipment Availability                                      ,           1,          63,              1.6
+      2023,DECEMBER       ,Human Factor                                                ,           3,          63,              4.8
+      2023,DECEMBER       ,Mechanical                                                  ,          34,          63,               54
+      2023,DECEMBER       ,Unpreventable                                               ,           3,          63,              4.8
+      2023,FEBRUARY       ,AMTRAK                                                      ,          13,          36,             36.1
+      2023,FEBRUARY       ,Human Factor                                                ,           2,          36,              5.6
+      2023,FEBRUARY       ,Mechanical                                                  ,          19,          36,             52.8
+      2023,FEBRUARY       ,Unpreventable                                               ,           2,          36,              5.6
+      2023,JANUARY        ,AMTRAK                                                      ,           2,          41,              4.9
+      2023,JANUARY        ,Equipment Availability                                      ,           1,          41,              2.4
+      2023,JANUARY        ,Human Factor                                                ,           6,          41,             14.6
+      2023,JANUARY        ,Infrastructure Engineering                                  ,           1,          41,              2.4
+      2023,JANUARY        ,Mechanical                                                  ,          28,          41,             68.3
+      2023,JANUARY        ,Unpreventable                                               ,           3,          41,              7.3
+      2023,JULY           ,AMTRAK                                                      ,         187,         240,             77.9
+      2023,JULY           ,Equipment Availability                                      ,           3,         240,              1.3
+      2023,JULY           ,Human Factor                                                ,           4,         240,              1.7
+      2023,JULY           ,Infrastructure Engineering                                  ,           7,         240,              2.9
+      2023,JULY           ,Mechanical                                                  ,          35,         240,             14.6
+      2023,JULY           ,Unpreventable                                               ,           4,         240,              1.7
+      2023,JUNE           ,AMTRAK                                                      ,           6,          40,               15
+      2023,JUNE           ,Carryover/Other                                             ,           1,          40,              2.5
+      2023,JUNE           ,Human Factor                                                ,           7,          40,             17.5
+      2023,JUNE           ,Mechanical                                                  ,          24,          40,               60
+      2023,JUNE           ,Unpreventable                                               ,           2,          40,                5
+      2023,MARCH          ,AMTRAK                                                      ,          51,          88,               58
+      2023,MARCH          ,Human Factor                                                ,           4,          88,              4.5
+      2023,MARCH          ,Mechanical                                                  ,          33,          88,             37.5
+      2023,MAY            ,AMTRAK                                                      ,          39,          64,             60.9
+      2023,MAY            ,Equipment Availability                                      ,           2,          64,              3.1
+      2023,MAY            ,Human Factor                                                ,           3,          64,              4.7
+      2023,MAY            ,Mechanical                                                  ,          20,          64,             31.3
+      2023,NOVEMBER       ,AMTRAK                                                      ,           6,          61,              9.8
+      2023,NOVEMBER       ,Carryover/Other                                             ,           1,          61,              1.6
+      2023,NOVEMBER       ,Equipment Availability                                      ,           4,          61,              6.6
+      2023,NOVEMBER       ,Human Factor                                                ,           6,          61,              9.8
+      2023,NOVEMBER       ,Mechanical                                                  ,          42,          61,             68.9
+      2023,NOVEMBER       ,Unpreventable                                               ,           2,          61,              3.3
+      2023,OCTOBER        ,AMTRAK                                                      ,          47,         109,             43.1
+      2023,OCTOBER        ,Carryover/Other                                             ,           1,         109,               .9
+      2023,OCTOBER        ,Equipment Availability                                      ,          20,         109,             18.3
+      2023,OCTOBER        ,Infrastructure Engineering                                  ,           2,         109,              1.8
+      2023,OCTOBER        ,Mechanical                                                  ,          34,         109,             31.2
+      2023,OCTOBER        ,Unpreventable                                               ,           5,         109,              4.6
+      2023,SEPTEMBER      ,AMTRAK                                                      ,           7,          80,              8.8
+      2023,SEPTEMBER      ,Carryover/Other                                             ,          17,          80,             21.3
+      2023,SEPTEMBER      ,Equipment Availability                                      ,           2,          80,              2.5
+      2023,SEPTEMBER      ,Human Factor                                                ,          15,          80,             18.8
+      2023,SEPTEMBER      ,Mechanical                                                  ,          31,          80,             38.8
+      2023,SEPTEMBER      ,Unpreventable                                               ,           8,          80,               10
+      2024,APRIL          ,AMTRAK                                                      ,          81,         129,             62.8
+      2024,APRIL          ,Equipment Availability                                      ,           1,         129,               .8
+      2024,APRIL          ,Human Factor                                                ,           3,         129,              2.3
+      2024,APRIL          ,Mechanical                                                  ,          40,         129,               31
+      2024,APRIL          ,Unpreventable                                               ,           4,         129,              3.1
+      2024,AUGUST         ,AMTRAK                                                      ,          39,         111,             35.1
+      2024,AUGUST         ,Carryover/Other                                             ,           2,         111,              1.8
+      2024,AUGUST         ,Equipment Availability                                      ,           7,         111,              6.3
+      2024,AUGUST         ,Human Factor                                                ,           4,         111,              3.6
+      2024,AUGUST         ,Mechanical                                                  ,          38,         111,             34.2
+      2024,AUGUST         ,Unpreventable                                               ,          21,         111,             18.9
+      2024,DECEMBER       ,AMTRAK                                                      ,          44,          79,             55.7
+      2024,DECEMBER       ,Crew/Engineer Availability                                  ,           6,          79,              7.6
+      2024,DECEMBER       ,Equipment Availability                                      ,           2,          79,              2.5
+      2024,DECEMBER       ,Human Factor                                                ,           2,          79,              2.5
+      2024,DECEMBER       ,Mechanical                                                  ,          22,          79,             27.8
+      2024,DECEMBER       ,Unpreventable                                               ,           3,          79,              3.8
+      2024,FEBRUARY       ,AMTRAK                                                      ,           7,          51,             13.7
+      2024,FEBRUARY       ,Carryover/Other                                             ,           3,          51,              5.9
+      2024,FEBRUARY       ,Equipment Availability                                      ,           1,          51,                2
+      2024,FEBRUARY       ,Human Factor                                                ,           4,          51,              7.8
+      2024,FEBRUARY       ,Mechanical                                                  ,          35,          51,             68.6
+      2024,FEBRUARY       ,Unpreventable                                               ,           1,          51,                2
+      2024,JANUARY        ,AMTRAK                                                      ,          56,         102,             54.9
+      2024,JANUARY        ,Equipment Availability                                      ,           4,         102,              3.9
+      2024,JANUARY        ,Human Factor                                                ,           7,         102,              6.9
+      2024,JANUARY        ,Mechanical                                                  ,          33,         102,             32.4
+      2024,JANUARY        ,Unpreventable                                               ,           2,         102,                2
+      2024,JULY           ,AMTRAK                                                      ,          32,         150,             21.3
+      2024,JULY           ,Carryover/Other                                             ,           8,         150,              5.3
+      2024,JULY           ,Equipment Availability                                      ,           5,         150,              3.3
+      2024,JULY           ,Human Factor                                                ,          11,         150,              7.3
+      2024,JULY           ,Mechanical                                                  ,          41,         150,             27.3
+      2024,JULY           ,Unpreventable                                               ,          53,         150,             35.3
+      2024,JUNE           ,AMTRAK                                                      ,         128,         196,             65.3
+      2024,JUNE           ,Crew/Engineer Availability                                  ,           3,         196,              1.5
+      2024,JUNE           ,Equipment Availability                                      ,           1,         196,               .5
+      2024,JUNE           ,Human Factor                                                ,           9,         196,              4.6
+      2024,JUNE           ,Mechanical                                                  ,          52,         196,             26.5
+      2024,JUNE           ,Unpreventable                                               ,           3,         196,              1.5
+      2024,MARCH          ,AMTRAK                                                      ,          21,          62,             33.9
+      2024,MARCH          ,Equipment Availability                                      ,           1,          62,              1.6
+      2024,MARCH          ,Human Factor                                                ,          10,          62,             16.1
+      2024,MARCH          ,Mechanical                                                  ,          28,          62,             45.2
+      2024,MARCH          ,Unpreventable                                               ,           2,          62,              3.2
+      2024,MAY            ,AMTRAK                                                      ,          61,         105,             58.1
+      2024,MAY            ,Equipment Availability                                      ,           3,         105,              2.9
+      2024,MAY            ,Human Factor                                                ,           8,         105,              7.6
+      2024,MAY            ,Infrastructure Engineering                                  ,           1,         105,                1
+      2024,MAY            ,Mechanical                                                  ,          32,         105,             30.5
+      2024,NOVEMBER       ,AMTRAK                                                      ,           7,          38,             18.4
+      2024,NOVEMBER       ,Human Factor                                                ,           3,          38,              7.9
+      2024,NOVEMBER       ,Infrastructure Engineering                                  ,           2,          38,              5.3
+      2024,NOVEMBER       ,Mechanical                                                  ,          21,          38,             55.3
+      2024,NOVEMBER       ,Unpreventable                                               ,           5,          38,             13.2
+      2024,OCTOBER        ,AMTRAK                                                      ,          10,          68,             14.7
+      2024,OCTOBER        ,Equipment Availability                                      ,           8,          68,             11.8
+      2024,OCTOBER        ,Human Factor                                                ,           6,          68,              8.8
+      2024,OCTOBER        ,Mechanical                                                  ,          34,          68,               50
+      2024,OCTOBER        ,Unpreventable                                               ,          10,          68,             14.7
+      2024,SEPTEMBER      ,AMTRAK                                                      ,          14,          58,             24.1
+      2024,SEPTEMBER      ,Equipment Availability                                      ,           3,          58,              5.2
+      2024,SEPTEMBER      ,Human Factor                                                ,           5,          58,              8.6
+      2024,SEPTEMBER      ,Infrastructure Engineering                                  ,           2,          58,              3.4
+      2024,SEPTEMBER      ,Mechanical                                                  ,          34,          58,             58.6
+      2025,APRIL          ,AMTRAK                                                      ,           5,          39,             12.8
+      2025,APRIL          ,Crew/Engineer Availability                                  ,           1,          39,              2.6
+      2025,APRIL          ,Infrastructure Engineering                                  ,           2,          39,              5.1
+      2025,APRIL          ,Mechanical                                                  ,          30,          39,             76.9
+      2025,APRIL          ,Unpreventable                                               ,           1,          39,              2.6
+      2025,AUGUST         ,AMTRAK                                                      ,           3,         136,              2.2
+      2025,AUGUST         ,Carryover/Other                                             ,           1,         136,               .7
+      2025,AUGUST         ,Crew/Engineer Availability                                  ,          55,         136,             40.4
+      2025,AUGUST         ,Equipment Availability                                      ,          21,         136,             15.4
+      2025,AUGUST         ,Human Factor                                                ,           6,         136,              4.4
+      2025,AUGUST         ,Infrastructure Engineering                                  ,           2,         136,              1.5
+      2025,AUGUST         ,Mechanical                                                  ,          47,         136,             34.6
+      2025,AUGUST         ,Unpreventable                                               ,           1,         136,               .7
+      2025,DECEMBER       ,AMTRAK                                                      ,           7,         153,              4.6
+      2025,DECEMBER       ,Crew/Engineer Availability                                  ,          25,         153,             16.3
+      2025,DECEMBER       ,Equipment Availability                                      ,          64,         153,             41.8
+      2025,DECEMBER       ,Human Factor                                                ,           6,         153,              3.9
+      2025,DECEMBER       ,Mechanical                                                  ,          45,         153,             29.4
+      2025,DECEMBER       ,Unpreventable                                               ,           6,         153,              3.9
+      2025,FEBRUARY       ,AMTRAK                                                      ,          21,          70,               30
+      2025,FEBRUARY       ,Crew/Engineer Availability                                  ,           2,          70,              2.9
+      2025,FEBRUARY       ,Equipment Availability                                      ,           1,          70,              1.4
+      2025,FEBRUARY       ,Human Factor                                                ,           2,          70,              2.9
+      2025,FEBRUARY       ,Mechanical                                                  ,          42,          70,               60
+      2025,FEBRUARY       ,Unpreventable                                               ,           2,          70,              2.9
+      2025,JANUARY        ,AMTRAK                                                      ,           2,          44,              4.5
+      2025,JANUARY        ,Equipment Availability                                      ,           3,          44,              6.8
+      2025,JANUARY        ,Human Factor                                                ,           2,          44,              4.5
+      2025,JANUARY        ,Infrastructure Engineering                                  ,           3,          44,              6.8
+      2025,JANUARY        ,Mechanical                                                  ,          32,          44,             72.7
+      2025,JANUARY        ,Unpreventable                                               ,           2,          44,              4.5
+      2025,JULY           ,AMTRAK                                                      ,          11,         169,              6.5
+      2025,JULY           ,Crew/Engineer Availability                                  ,          11,         169,              6.5
+      2025,JULY           ,Equipment Availability                                      ,          50,         169,             29.6
+      2025,JULY           ,Human Factor                                                ,           7,         169,              4.1
+      2025,JULY           ,Infrastructure Engineering                                  ,           1,         169,               .6
+      2025,JULY           ,Mechanical                                                  ,          78,         169,             46.2
+      2025,JULY           ,Unpreventable                                               ,          11,         169,              6.5
+      2025,JUNE           ,AMTRAK                                                      ,          11,         117,              9.4
+      2025,JUNE           ,Carryover/Other                                             ,           1,         117,               .9
+      2025,JUNE           ,Crew/Engineer Availability                                  ,           5,         117,              4.3
+      2025,JUNE           ,Equipment Availability                                      ,          27,         117,             23.1
+      2025,JUNE           ,Infrastructure Engineering                                  ,           4,         117,              3.4
+      2025,JUNE           ,Mechanical                                                  ,          65,         117,             55.6
+      2025,JUNE           ,Unpreventable                                               ,           4,         117,              3.4
+      2025,MARCH          ,AMTRAK                                                      ,          11,          46,             23.9
+      2025,MARCH          ,Human Factor                                                ,           3,          46,              6.5
+      2025,MARCH          ,Infrastructure Engineering                                  ,           3,          46,              6.5
+      2025,MARCH          ,Mechanical                                                  ,          19,          46,             41.3
+      2025,MARCH          ,Unpreventable                                               ,          10,          46,             21.7
+      2025,MAY            ,AMTRAK                                                      ,           4,          41,              9.8
+      2025,MAY            ,Crew/Engineer Availability                                  ,           1,          41,              2.4
+      2025,MAY            ,Equipment Availability                                      ,           6,          41,             14.6
+      2025,MAY            ,Human Factor                                                ,           4,          41,              9.8
+      2025,MAY            ,Mechanical                                                  ,          25,          41,               61
+      2025,MAY            ,Unpreventable                                               ,           1,          41,              2.4
+      2025,NOVEMBER       ,AMTRAK                                                      ,          11,          79,             13.9
+      2025,NOVEMBER       ,Crew/Engineer Availability                                  ,           7,          79,              8.9
+      2025,NOVEMBER       ,Equipment Availability                                      ,          11,          79,             13.9
+      2025,NOVEMBER       ,Human Factor                                                ,           2,          79,              2.5
+      2025,NOVEMBER       ,Mechanical                                                  ,          47,          79,             59.5
+      2025,NOVEMBER       ,Unpreventable                                               ,           1,          79,              1.3
+      2025,OCTOBER        ,AMTRAK                                                      ,          11,          90,             12.2
+      2025,OCTOBER        ,Crew/Engineer Availability                                  ,          12,          90,             13.3
+      2025,OCTOBER        ,Equipment Availability                                      ,          13,          90,             14.4
+      2025,OCTOBER        ,Human Factor                                                ,           7,          90,              7.8
+      2025,OCTOBER        ,Infrastructure Engineering                                  ,           2,          90,              2.2
+      2025,OCTOBER        ,Mechanical                                                  ,          41,          90,             45.6
+      2025,OCTOBER        ,Unpreventable                                               ,           4,          90,              4.4
+      2025,SEPTEMBER      ,AMTRAK                                                      ,           2,          60,              3.3
+      2025,SEPTEMBER      ,Crew/Engineer Availability                                  ,          18,          60,               30
+      2025,SEPTEMBER      ,Equipment Availability                                      ,           4,          60,              6.7
+      2025,SEPTEMBER      ,Mechanical                                                  ,          35,          60,             58.3
+      2025,SEPTEMBER      ,Unpreventable                                               ,           1,          60,              1.7
+      2026,APRIL          ,AMTRAK                                                      ,           9,         111,              8.1
+      2026,APRIL          ,Crew/Engineer Availability                                  ,          29,         111,             26.1
+      2026,APRIL          ,Equipment Availability                                      ,          11,         111,              9.9
+      2026,APRIL          ,Human Factor                                                ,           3,         111,              2.7
+      2026,APRIL          ,Mechanical                                                  ,          54,         111,             48.6
+      2026,APRIL          ,Unpreventable                                               ,           5,         111,              4.5
+      2026,AUGUST         ,AMTRAK                                                      ,          11,         103,             10.7
+      2026,AUGUST         ,Carryover/Other                                             ,           1,         103,                1
+      2026,AUGUST         ,Crew/Engineer Availability                                  ,          26,         103,             25.2
+      2026,AUGUST         ,Equipment Availability                                      ,          12,         103,             11.7
+      2026,AUGUST         ,Human Factor                                                ,           8,         103,              7.8
+      2026,AUGUST         ,Mechanical                                                  ,          44,         103,             42.7
+      2026,AUGUST         ,Unpreventable                                               ,           1,         103,                1
+      2026,FEBRUARY       ,AMTRAK                                                      ,          67,         282,             23.8
+      2026,FEBRUARY       ,Crew/Engineer Availability                                  ,         151,         282,             53.5
+      2026,FEBRUARY       ,Equipment Availability                                      ,           5,         282,              1.8
+      2026,FEBRUARY       ,Infrastructure Engineering                                  ,           1,         282,               .4
+      2026,FEBRUARY       ,Mechanical                                                  ,          41,         282,             14.5
+      2026,FEBRUARY       ,Unpreventable                                               ,          17,         282,                6
+      2026,JANUARY        ,AMTRAK                                                      ,           8,          96,              8.3
+      2026,JANUARY        ,Carryover/Other                                             ,           1,          96,                1
+      2026,JANUARY        ,Crew/Engineer Availability                                  ,           3,          96,              3.1
+      2026,JANUARY        ,Equipment Availability                                      ,          18,          96,             18.8
+      2026,JANUARY        ,Human Factor                                                ,           5,          96,              5.2
+      2026,JANUARY        ,Mechanical                                                  ,          37,          96,             38.5
+      2026,JANUARY        ,Unpreventable                                               ,          24,          96,               25
+      2026,JULY           ,AMTRAK                                                      ,          17,         142,               12
+      2026,JULY           ,Carryover/Other                                             ,           1,         142,               .7
+      2026,JULY           ,Crew/Engineer Availability                                  ,          11,         142,              7.7
+      2026,JULY           ,Equipment Availability                                      ,          10,         142,                7
+      2026,JULY           ,Infrastructure Engineering                                  ,           1,         142,               .7
+      2026,JULY           ,Mechanical                                                  ,          61,         142,               43
+      2026,JULY           ,Unpreventable                                               ,          41,         142,             28.9
+      2026,JUNE           ,AMTRAK                                                      ,          14,          95,             14.7
+      2026,JUNE           ,Equipment Availability                                      ,           6,          95,              6.3
+      2026,JUNE           ,Human Factor                                                ,           6,          95,              6.3
+      2026,JUNE           ,Infrastructure Engineering                                  ,           4,          95,              4.2
+      2026,JUNE           ,Mechanical                                                  ,          64,          95,             67.4
+      2026,JUNE           ,Unpreventable                                               ,           1,          95,              1.1
+      2026,MARCH          ,AMTRAK                                                      ,          69,         233,             29.6
+      2026,MARCH          ,Crew/Engineer Availability                                  ,         116,         233,             49.8
+      2026,MARCH          ,Equipment Availability                                      ,           1,         233,               .4
+      2026,MARCH          ,Human Factor                                                ,           2,         233,               .9
+      2026,MARCH          ,Infrastructure Engineering                                  ,           5,         233,              2.1
+      2026,MARCH          ,Mechanical                                                  ,          38,         233,             16.3
+      2026,MARCH          ,Unpreventable                                               ,           2,         233,               .9
+      2026,MAY            ,AMTRAK                                                      ,         114,         192,             59.4
+      2026,MAY            ,Carryover/Other                                             ,           2,         192,                1
+      2026,MAY            ,Crew/Engineer Availability                                  ,           4,         192,              2.1
+      2026,MAY            ,Equipment Availability                                      ,           8,         192,              4.2
+      2026,MAY            ,Human Factor                                                ,           1,         192,               .5
+      2026,MAY            ,Infrastructure Engineering                                  ,           2,         192,                1
+      2026,MAY            ,Mechanical                                                  ,          47,         192,             24.5
+      2026,MAY            ,Unpreventable                                               ,          14,         192,              7.3
+      2026,OCTOBER        ,AMTRAK                                                      ,           5,          78,              6.4
+      2026,OCTOBER        ,Carryover/Other                                             ,           1,          78,              1.3
+      2026,OCTOBER        ,Crew/Engineer Availability                                  ,          21,          78,             26.9
+      2026,OCTOBER        ,Equipment Availability                                      ,           3,          78,              3.8
+      2026,OCTOBER        ,Human Factor                                                ,           8,          78,             10.3
+      2026,OCTOBER        ,Mechanical                                                  ,          35,          78,             44.9
+      2026,OCTOBER        ,Unpreventable                                               ,           5,          78,              6.4
+      2026,SEPTEMBER      ,AMTRAK                                                      ,          10,          92,             10.9
+      2026,SEPTEMBER      ,Carryover/Other                                             ,           2,          92,              2.2
+      2026,SEPTEMBER      ,Crew/Engineer Availability                                  ,          11,          92,               12
+      2026,SEPTEMBER      ,Equipment Availability                                      ,           4,          92,              4.3
+      2026,SEPTEMBER      ,Human Factor                                                ,           5,          92,              5.4
+      2026,SEPTEMBER      ,Infrastructure Engineering                                  ,           2,          92,              2.2
+      2026,SEPTEMBER      ,Mechanical                                                  ,          55,          92,             59.8
+      2026,SEPTEMBER      ,Unpreventable                                               ,           3,          92,              3.3

@@ -1,0 +1,41 @@
+{
+  "id": "KTTN0",
+  "name": {
+    "en": "Trenton / Altura"
+  },
+  "country": "US",
+  "region": "NJ",
+  "identifiers": {
+    "national": null,
+    "wmo": null,
+    "icao": "KTTN"
+  },
+  "location": {
+    "latitude": 40.2767,
+    "longitude": -74.8135,
+    "elevation": 65
+  },
+  "timezone": "America/New_York",
+  "inventory": {
+    "model": {
+      "start": "2021-01-02",
+      "end": "2026-03-19"
+    },
+    "hourly": {
+      "start": "1973-01-01",
+      "end": "2026-03-09"
+    },
+    "daily": {
+      "start": "1975-07-10",
+      "end": "2022-04-24"
+    },
+    "monthly": {
+      "start": 2005,
+      "end": 2021
+    },
+    "normals": {
+      "start": 1961,
+      "end": 1990
+    }
+  }
+}

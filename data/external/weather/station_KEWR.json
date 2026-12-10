@@ -1,0 +1,41 @@
+{
+  "id": "72502",
+  "name": {
+    "en": "Newark Airport"
+  },
+  "country": "US",
+  "region": "NJ",
+  "identifiers": {
+    "national": null,
+    "wmo": "72502",
+    "icao": "KEWR"
+  },
+  "location": {
+    "latitude": 40.6825,
+    "longitude": -74.1694,
+    "elevation": 5
+  },
+  "timezone": "America/New_York",
+  "inventory": {
+    "model": {
+      "start": "2018-01-28",
+      "end": "2026-03-20"
+    },
+    "hourly": {
+      "start": "1973-01-01",
+      "end": "2026-03-10"
+    },
+    "daily": {
+      "start": "1843-05-01",
+      "end": "2026-03-25"
+    },
+    "monthly": {
+      "start": 1893,
+      "end": 2022
+    },
+    "normals": {
+      "start": 1961,
+      "end": 2020
+    }
+  }
+}
