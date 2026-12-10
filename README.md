@@ -12,6 +12,35 @@ Short answer: not by much. Bad weather has a real but small effect on the few ho
 - Database documentation: `docs/schema.md` and `docs/er_diagram.png`
 - Who did what: `docs/contribution_log.md`
 
+## Running it on Codebench
+
+Everything is in this folder except the full train data, which is too large to upload (about 850 MB; step 2 says where to get it). There are three ways to check the project, from quickest to complete.
+
+**1. No database needed.** Every table and figure in the report is already saved in `reports/tables/` and `reports/figures/`. To see the code run, redraw the model figures from those saved results:
+
+```bash
+pip install -r requirements.txt
+python -m analysis.model_figures
+```
+
+**2. Small sample (needs PostgreSQL).** `data/sample/njt/` has three days of train data (November 1 to 3, 2019, about 19,000 rows), and `data/external/` has all the weather, game, station and official files. These commands build the whole database from them and run the 12 SQL queries in a few seconds. Setting `NJT_OUTPUT_DIR` sends the output to `sample_output/`, so the published results in `reports/` stay as they are.
+
+```bash
+pip install -r requirements.txt
+createdb njtransit
+export NJT_DB_URL="postgresql://YOUR_USER@localhost:5432/njtransit"
+export NJT_OUTPUT_DIR=sample_output
+mkdir -p data/raw/njt
+cp -r data/external/* data/raw/
+cp data/sample/njt/* data/raw/njt/
+python run_pipeline.py
+python -m analysis.run_queries
+```
+
+With only three days, a few queries return few or no rows, and the EDA and model steps need the full data.
+
+**3. Full run.** Download the train data (step 2), put it in `data/raw/njt/` (the Kaggle files replace the sample files), run `unset NJT_OUTPUT_DIR`, and follow steps 3 and 4.
+
 ## Quick start
 
 If you already have Python 3.11+, PostgreSQL 14+ and the data in place (step 2 below):
@@ -39,19 +68,16 @@ On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
 ## 2. Get the data
 
-The raw data isn't in the repo because it's too large. The train data comes from Kaggle, and one script downloads everything else.
+**Train data.** This is the only part not in the repo, because it's too large. Download "NJ Transit + Amtrak (NEC) Rail Performance" by Pranav Badami from [Kaggle](https://www.kaggle.com/datasets/pranavbadami/nj-transit-amtrak-nec-performance) (a free account is needed). Unzip it and put the 27 monthly CSVs (`2018_03.csv` through `2020_05.csv`) and the two `invalid_trains` files in `data/raw/njt/`.
 
-**Train data.** Download "NJ Transit + Amtrak (NEC) Rail Performance" by Pranav Badami from [Kaggle](https://www.kaggle.com/datasets/pranavbadami/nj-transit-amtrak-nec-performance) (a free account is needed). Unzip it and put the 27 monthly CSVs (`2018_03.csv` through `2020_05.csv`) and the two `invalid_trains` files in `data/raw/njt/`.
-
-**Everything else.** Run:
+**Everything else is already here.** `data/external/` holds the weather, game, station and official files we downloaded. Copy them to where the pipeline looks:
 
 ```bash
-python etl/fetch_external.py
 mkdir -p data/raw
-cp -r external_data/* data/raw/
+cp -r data/external/* data/raw/
 ```
 
-The script saves to `external_data/`, and the copy puts the files where the pipeline expects them. It downloads:
+They come from:
 
 - hourly weather for Newark and Trenton airports from [Meteostat](https://meteostat.net/)
 - Giants and Jets home games from [nflverse](https://github.com/nflverse/nfldata)
@@ -60,7 +86,7 @@ The script saves to `external_data/`, and the copy puts the files where the pipe
 - station coordinates from the [NJOGIS rail stations layer](https://services1.arcgis.com/ze0XBzU1FXj94DJq/ArcGIS/rest/services/Rail_Stations_of_NJT/FeatureServer/0)
 - official monthly on-time and cancellation numbers from [NJ Transit](https://www.njtransit.com/performance-data-download)
 
-If the NJ Transit download fails, get the `RAIL_*` CSVs from that page by hand and put them in `data/raw/official/`. Holidays come from the `holidays` Python package, so there's nothing to download for those. The small lookup tables we made ourselves (venues, venue to station map, weather stations) are already in `data/reference/`.
+To download fresh copies instead, run `python etl/fetch_external.py`; it saves to `external_data/`, which you then copy into `data/raw/` the same way. Holidays come from the `holidays` Python package, so there's nothing to download for those. The small lookup tables we made ourselves (venues, venue to station map, weather stations) are in `data/reference/`.
 
 ## 3. Set up the database
 
@@ -121,9 +147,11 @@ requirements.txt   Python packages
 sql/               schema (01), indexes (02), feature views (03), summary views (04), the 12 queries (05)
 etl/               downloading, loading and cleaning the data
 analysis/          validation, queries from Python, EDA, models and figures
-docs/              schema documentation, ER diagram, schema dump, contribution log
+docs/              schema documentation, ER diagram, schema dump, model card, contribution log, video script
 reports/           final report, figures, and every number in the report as CSV
 data/reference/    small lookup tables we made by hand
+data/external/     weather, game, station and official files (copied into data/raw/)
+data/sample/       three days of train data for a quick test run
 interim/           files from our interim report
 ```
 

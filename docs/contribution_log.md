@@ -14,13 +14,18 @@ parts of the pipeline, matching the three commit parts in the repository history
 Shared: report writing and editing, the video (each of us presents our own part and one other part),
 and the final review of every number against `reports/tables/`.
 
-**Team: before submitting, edit this table so each row describes what that person actually did, in
-your own words. The course requires an honest statement.**
-
 ## Work log
 
-| Date | Member | Area | Work done | Commit / file |
+Taken from the repository's commit history (`git log`). Merge commits are left out.
+
+| Date | Pushed by | Area | Work | Commit |
 |---|---|---|---|---|
-| | | Database and ETL | | |
-| | | Weather, events, EDA | | |
-| | | Modeling and evaluation | | |
+| 2026-12-03 | Aaditya Chandola | Setup | Created the repository | c0da199 |
+| 2026-12-04 | Aaditya Chandola | Database and ETL | Schema, raw load, SQL cleaning, daylight-saving handling, station matching, index benchmark | 9f698d2 |
+| 2026-12-04 | Sreehari Nair | Weather, events, EDA | Weather data and first EDA; `.gitignore` cleanup; moved Part 2 files to the repo root | 122dc33, 639b9d7, a0e4eda |
+| 2026-12-09 | Aaditya Chandola | Database and ETL | Analytical views, the 12 SQL queries, schema documentation, credential-free setup | ebce74e, 1a1d423 |
+| 2026-12-09 | Sreehari Nair | Weather, events, EDA | EDA with bootstrap intervals, game-level matching, statistical tests, figures 1 to 9 | 153104d |
+| 2026-12-09 | Sreehari Nair | Modeling and evaluation | Pushed the modeling part (models, ablation, encoding experiments, robustness, regression) and the final report | 1c838d9 |
+| 2026-12-09 | Rohan Anumolu | Modeling and evaluation | Model card; README edits | 0e052a7, 45a5ba3 |
+| 2026-12-09 | Aaditya Chandola | Documentation | README rewrite | 127cba8, 97148d1 |
+| 2026-12-10 | Aaditya Chandola | Final submission | Small data files and a sample for Codebench, sample-run option, report and README fixes | final commits |
