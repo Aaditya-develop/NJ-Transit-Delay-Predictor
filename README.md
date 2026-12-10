@@ -136,5 +136,3 @@ interim/           files from our interim report
 ## Credits
 
 Train data: Pranav Badami's Kaggle scrape of NJ Transit's DepartureVision. Weather: Meteostat (CC BY-NC 4.0). NFL schedules: nflverse. NHL schedules: NHL web API. NBA schedules: Basketball-Reference. Station locations: NJ Transit and NJOGIS. Official performance numbers: NJ Transit.
-
-We used Claude (Anthropic) while building this project. Section 11 of the report explains how.
