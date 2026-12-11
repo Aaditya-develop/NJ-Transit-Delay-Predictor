@@ -9,12 +9,13 @@ Short answer: not by much. Bad weather has a real but small effect on the few ho
 
 - Report: `reports/final_report.pdf`
 - Video: https://drive.google.com/file/d/1fftkK6_0mFetZo-Cg-Gvc3n6EBUqb374/view?usp=sharing
+- Full train data (103 MB zip): https://drive.google.com/file/d/1qmCao8O4cFByuM1YgLbZE8l8WTUxkEzp/view?usp=sharing
 - Database documentation: `docs/schema.md` and `docs/er_diagram.png`
 - Who did what: `docs/contribution_log.md`
 
 ## Running it on Codebench
 
-Everything is in this folder except the full train data, which is too large to upload (about 850 MB; step 2 says where to get it). There are three ways to check the project, from quickest to complete.
+Everything is in this folder except the full train data, which is too large to upload (about 850 MB; step 2 has a Google Drive link). There are three ways to check the project, from quickest to complete.
 
 **1. No database needed.** Every table and figure in the report is already saved in `reports/tables/` and `reports/figures/`. To see the code run, redraw the model figures from those saved results:
 
@@ -22,6 +23,8 @@ Everything is in this folder except the full train data, which is too large to u
 pip install -r requirements.txt
 python -m analysis.model_figures
 ```
+
+If you already ran option 2 in the same terminal, run `unset NJT_OUTPUT_DIR` first; otherwise this looks for the saved results in `sample_output/` and skips the figures.
 
 **2. Small sample (needs PostgreSQL).** `data/sample/njt/` has three days of train data (November 1 to 3, 2019, about 19,000 rows), and `data/external/` has all the weather, game, station and official files. These commands build the whole database from them and run the 12 SQL queries in a few seconds. Setting `NJT_OUTPUT_DIR` sends the output to `sample_output/`, so the published results in `reports/` stay as they are.
 
@@ -68,7 +71,14 @@ On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
 ## 2. Get the data
 
-**Train data.** This is the only part not in the repo, because it's too large. Download "NJ Transit + Amtrak (NEC) Rail Performance" by Pranav Badami from [Kaggle](https://www.kaggle.com/datasets/pranavbadami/nj-transit-amtrak-nec-performance) (a free account is needed). Unzip it and put the 27 monthly CSVs (`2018_03.csv` through `2020_05.csv`) and the two `invalid_trains` files in `data/raw/njt/`.
+**Train data.** This is the only part not in the repo, because it's too large. Download `njt_train_data.zip` (103 MB, no account needed) from [Google Drive](https://drive.google.com/file/d/1qmCao8O4cFByuM1YgLbZE8l8WTUxkEzp/view?usp=sharing), put it in the project folder and unzip it into `data/raw/`:
+
+```bash
+mkdir -p data/raw
+unzip njt_train_data.zip -d data/raw
+```
+
+That puts the 27 monthly CSVs (`2018_03.csv` through `2020_05.csv`) and the two `invalid_trains` files in `data/raw/njt/`. They are the same files as "NJ Transit + Amtrak (NEC) Rail Performance" by Pranav Badami on [Kaggle](https://www.kaggle.com/datasets/pranavbadami/nj-transit-amtrak-nec-performance) (free account needed); if you download from there instead, put the files in `data/raw/njt/` yourself.
 
 **Everything else is already here.** `data/external/` holds the weather, game, station and official files we downloaded. Copy them to where the pipeline looks:
 
