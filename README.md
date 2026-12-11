@@ -157,7 +157,7 @@ requirements.txt   Python packages
 sql/               schema (01), indexes (02), feature views (03), summary views (04), the 12 queries (05)
 etl/               downloading, loading and cleaning the data
 analysis/          validation, queries from Python, EDA, models and figures
-docs/              schema documentation, ER diagram, schema dump, model card, contribution log, video script
+docs/              schema documentation, ER diagram, schema dump, model card, contribution log
 reports/           final report, figures, and every number in the report as CSV
 data/reference/    small lookup tables we made by hand
 data/external/     weather, game, station and official files (copied into data/raw/)
